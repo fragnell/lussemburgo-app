@@ -18,8 +18,9 @@ const ROUTE_DATA = {
   // Punti con nome e coordinate [lat, lon]
   punti: {
     aeroporto:     { nome: "Aeroporto (terminal)",       pos: [49.6343, 6.2160] },
-    hotel:         { nome: "ibis budget Luxembourg Aéroport", pos: [49.63324, 6.20994] },
+    hotel:         { nome: "ibis budget Luxembourg Aéroport", pos: [49.63353, 6.20959] }, // Google Maps
     airfield:      { nome: "Airfield Living",            pos: [49.62812, 6.20329] },
+    louHemmer:     { nome: "Bus: Senningerberg, Lou Hemmer (Quai 2)", pos: [49.63304, 6.21063] }, // Google Maps
     tramAeroporto: { nome: "Tram: Findel - Luxembourg Airport", pos: [49.63540, 6.21735] },
     hamilius:      { nome: "Tram: Hamilius",             pos: [49.61112, 6.12617] },
     gareCentrale:  { nome: "Gare Centrale",              pos: [49.59985, 6.13343] },
@@ -64,7 +65,10 @@ const ROUTE_DATA = {
   // (stesso indice di TRIP.itinerario[g].voci), il punto della tappa e i tratti
   // per arrivarci. Modi: "piedi", "tram", "treno", "bus".
   // Ogni tratto va dalla posizione precedente al punto "verso" (se manca, al punto della voce).
-  // "minuti" (facoltativo) = durata presa dal testo dell'itinerario.
+  // "minuti" (facoltativo) = durata presa dall'itinerario o da Google Maps (bus 29: 16 min, T1 Gare→Hamilius: 5 min).
+  // Bus 29 Lou Hemmer → Gare Centrale verificato su Google Maps il 6/12/2026.
+  // "google" = distanza e tempo presi da Google Maps quando OpenStreetMap non ha il passaggio
+  // pedonale (hotel → fermata: Google 74 m, OSRM 238–390 m): si disegna un tratto diretto.
   giorni: [
     { partenza: "aeroporto", voci: [
       { punto: "hotel", tratti: [{ modo: "piedi" }] },
@@ -76,13 +80,13 @@ const ROUTE_DATA = {
       { punto: "airfield", tratti: [{ modo: "piedi" }] }
     ]},
     { partenza: "hotel", voci: [
-      { punto: "bock", tratti: [{ modo: "piedi", verso: "tramAeroporto" }, { modo: "tram", verso: "hamilius", minuti: 25 }, { modo: "piedi" }] },
+      { punto: "bock", tratti: [{ modo: "piedi", verso: "louHemmer", google: { metri: 74, minuti: 1 } }, { modo: "bus", verso: "gareCentrale", minuti: 16 }, { modo: "tram", verso: "hamilius", minuti: 5 }, { modo: "piedi" }] },
       { punto: "mousel", tratti: [{ modo: "piedi" }] },
       { punto: "corniche", tratti: [{ modo: "piedi" }] },
       { punto: "placeGuillaume", tratti: [{ modo: "piedi" }] }
     ]},
     { partenza: "hotel", voci: [
-      { punto: "viandenBus", tratti: [{ modo: "piedi", verso: "tramAeroporto" }, { modo: "tram", verso: "gareCentrale" }, { modo: "treno", verso: "ettelbruck" }, { modo: "bus" }] },
+      { punto: "viandenBus", tratti: [{ modo: "piedi", verso: "louHemmer", google: { metri: 74, minuti: 1 } }, { modo: "bus", verso: "gareCentrale", minuti: 16 }, { modo: "treno", verso: "ettelbruck" }, { modo: "bus" }] },
       { punto: "castelloVianden", tratti: [{ modo: "piedi" }] },
       { punto: "marianne", tratti: [{ modo: "piedi" }] },
       { punto: "auberge", tratti: [{ modo: "piedi" }] }

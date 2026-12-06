@@ -128,7 +128,7 @@ const MapView = {
   },
 
   _badgeTesto(t) {
-    return { approssimato: " · approssimato", indicativo: " · indicativo", retta: " · linea retta" }[t.ris.esito] || "";
+    return { approssimato: " · approssimato", indicativo: " · indicativo", retta: " · linea retta", google: " · dato Google Maps" }[t.ris.esito] || "";
   },
 
   // Elenco dei tratti sotto la mappa
@@ -145,7 +145,8 @@ const MapView = {
         const badge = !t.ris ? `<span class="badge">calcolo…</span>` : {
           approssimato: `<span class="badge badge-info">approssimato: percorso in auto</span>`,
           indicativo: `<span class="badge badge-info">indicativo</span>`,
-          retta: `<span class="badge badge-warn">linea retta</span>`
+          retta: `<span class="badge badge-warn">linea retta</span>`,
+          google: `<span class="badge">dato Google Maps</span>`
         }[t.ris.esito] || "";
         html += `<li><button class="leg" data-leg="${gi}-${ti}" style="--day:${ROUTE_DATA.coloriGiorni[gi]}">
           <span class="leg-ico">${icon(MODI[t.modo].icona)}</span>
@@ -195,7 +196,9 @@ const MapView = {
       if (!vis && this.map.hasLayer(g)) this.map.removeLayer(g);
     });
     this._elencoTratti();
-    setTimeout(() => {
+    // Se arrivano più richieste di fila vale solo l'ultima (evita zoom sovrapposti)
+    clearTimeout(this._timerVista);
+    this._timerVista = setTimeout(() => {
       this.map.invalidateSize();
       if (voce != null && this.marker[giorno] && this.marker[giorno][voce]) {
         const m = this.marker[giorno][voce];

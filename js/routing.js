@@ -28,7 +28,7 @@ const Routing = {
         const verso = t.verso || v.punto;
         if (verso !== corrente) {
           tratti.push({
-            voce: vi, modo: t.modo, da: corrente, a: verso, minuti: t.minuti,
+            voce: vi, modo: t.modo, da: corrente, a: verso, minuti: t.minuti, google: t.google,
             nomeDa: P[corrente].nome, nomeA: P[verso].nome
           });
         }
@@ -41,13 +41,17 @@ const Routing = {
 
   // Calcola un tratto: restituisce {coords, km, min, esito}
   // esito = "osrm" | "approssimato" (auto per treno/bus) | "indicativo" (tram) | "retta" (routing fallito)
+  //         | "google" (distanza e tempo da Google Maps, tratto diretto)
   async calcola(t) {
     const a = ROUTE_DATA.punti[t.da].pos, b = ROUTE_DATA.punti[t.a].pos;
     if (t.modo === "tram") return this._tram(t);
+    if (t.google) return { coords: [a, b], km: t.google.metri / 1000, min: t.google.minuti, esito: "google" };
     const profilo = t.modo === "piedi" ? "foot" : "driving";
     try {
       const r = await this.osrm(profilo, a, b);
-      return { ...r, esito: profilo === "foot" ? "osrm" : "approssimato" };
+      // Per bus e treno, se c'è la durata da orario/Google Maps la uso al posto di quella in auto
+      const min = t.minuti && profilo !== "foot" ? t.minuti : r.min;
+      return { ...r, min, esito: profilo === "foot" ? "osrm" : "approssimato" };
     } catch (e) {
       return this.retta(a, b, profilo);
     }

@@ -22,11 +22,11 @@ const TRIP = {
       titolo: "Arrivo e primo giro in centro",
       voci: [
         { ora: "circa 9:30", titolo: "Dall'aeroporto all'ibis budget", nota: "Solo bagaglio a mano: niente ritiro bagagli. A piedi dal terminal circa 10 minuti. Lasciate le borse alla reception (circa 10 minuti), poi check-in dalle 15:00. Giovedì è prevista pioggia: portate l'ombrello", cerca: "ibis budget Luxembourg Aéroport" },
-        { ora: "10:30", titolo: "Tram T1 dall'aeroporto a Hamilius (centro)", nota: "La fermata è davanti al terminal. Salite sul tram in direzione 'Gasperich, Stadion' e scendete a Hamilius dopo circa 25 minuti. Passa ogni 8–10 minuti, gratuito", cerca: "Hamilius Luxembourg" },
+        { ora: "10:30", titolo: "Tram T1 dall'aeroporto a Hamilius (centro)", nota: "La fermata è davanti al terminal. Salite sul tram in direzione 'Gasperich, Stadion' e scendete a Hamilius dopo circa 25 minuti. Passa ogni 8–10 minuti, gratuito. Alternativa verificata su Google Maps: dalla fermata Senningerberg, Lou Hemmer (Quai 2, a 74 m dall'hotel) bus 29 direzione 'Hesperange, Cité Um Schlass' fino a Gare Centrale (16 minuti), poi tram T1 direzione 'Luxexpo' fino a Hamilius (3 fermate, 5 minuti): circa 30 minuti in tutto", cerca: "Hamilius Luxembourg" },
         { ora: "11:00", titolo: "Centro: Place Guillaume II, Grand-Rue e Cattedrale Notre-Dame", nota: "La cattedrale è aperta dalle 8:00 alle 18:00 (orari estivi 2026)", cerca: "Cathedrale Notre-Dame Luxembourg" },
         { ora: "12:30", titolo: "Pranzo: Bistrot Presse", nota: "Tradizionale lussemburghese, aperto tutti i giorni 10:00–23:30. Prenotate se possibile", cerca: "Bistrot Presse 24 Rue du Marché-aux-Herbes Luxembourg" },
         { ora: "pomeriggio", titolo: "Passeggiata nel Grund", nota: "Dal centro si scende al Grund a piedi o con l'ascensore pubblico. Quartiere basso lungo l'Alzette", cerca: "Grund Luxembourg City" },
-        { ora: "18:15", titolo: "Tram di rientro dal centro all'hotel", nota: "Da Hamilius, tram in direzione 'Findel - Luxembourg Airport' (circa 25 minuti, passa ogni 8–10 minuti). Scendete al terminal e a piedi fino all'hotel (circa 10 minuti). Check-in dalle 15:00, bagagli dalla reception", cerca: "ibis budget Luxembourg Aéroport" },
+        { ora: "18:15", titolo: "Tram di rientro dal centro all'hotel", nota: "Da Hamilius, tram in direzione 'Findel - Luxembourg Airport' (circa 25 minuti, passa ogni 8–10 minuti). Scendete al terminal e a piedi fino all'hotel (circa 10 minuti). Check-in dalle 15:00, bagagli dalla reception. Alternativa: T1 fino a Gare Centrale e poi bus 29 fino a Senningerberg, Lou Hemmer, davanti all'hotel (circa 30–35 minuti)", cerca: "ibis budget Luxembourg Aéroport" },
         { ora: "19:30", titolo: "Cena all'Airfield Living", nota: "Arrivate al ristorante verso le 19:00 (circa 10 minuti dall'hotel). Prenotate per 5 persone", cerca: "Airfield Living 6 Rue de Trèves Findel Luxembourg" }
       ]
     },
@@ -34,7 +34,7 @@ const TRIP = {
       giorno: "Venerdì 11 dic",
       titolo: "Città alta e fortificazioni",
       voci: [
-        { ora: "mattina", titolo: "Casematte del Bock", nota: "Gallerie scavate nella roccia, in Montée de Clausen. Orari e prezzi nella scheda Attrazioni", cerca: "Bock Casemates Luxembourg" },
+        { ora: "mattina", titolo: "Casematte del Bock", nota: "Gallerie scavate nella roccia, in Montée de Clausen. Orari e prezzi nella scheda Attrazioni. Dall'hotel: bus 29 dalla fermata Senningerberg, Lou Hemmer (Quai 2, a 74 m) direzione 'Hesperange, Cité Um Schlass' fino a Gare Centrale (16 minuti), poi tram T1 direzione 'Luxexpo' fino a Hamilius (3 fermate, 5 minuti) e a piedi al Bock", cerca: "Bock Casemates Luxembourg" },
         { ora: "12:30", titolo: "Pranzo: Mousel's Cantine", nota: "Nel Grund, a pochi passi dal Bock. Cucina tradizionale. Aperto lunedì–sabato 11:45–14:00 e 18:00–22:00", cerca: "Restaurant Mousel's Cantine 46 Montée de Clausen Luxembourg" },
         { ora: "pomeriggio", titolo: "Chemin de la Corniche", nota: "Dal Bock si sale a piedi verso la passeggiata panoramica (scale e salite)", cerca: "Chemin de la Corniche Luxembourg" },
         { ora: "sera", titolo: "Mercatini / luci natalizie", nota: "Winterlights fino al 3 gennaio 2027. Orari nella scheda Attrazioni", cerca: "Luxembourg City Christmas market" }
@@ -44,7 +44,7 @@ const TRIP = {
       giorno: "Sabato 12 dic",
       titolo: "Vianden: castello e paese",
       voci: [
-        { ora: "mattina", titolo: "Treno Lussemburgo → Ettelbruck, poi bus 180 per Vianden", nota: "Circa 1,5 ore in totale. Verificate le coincidenze del sabato", cerca: "" },
+        { ora: "mattina", titolo: "Treno Lussemburgo → Ettelbruck, poi bus 180 per Vianden", nota: "Circa 1,5 ore in totale. Verificate le coincidenze del sabato. Per arrivare alla stazione: bus 29 dalla fermata Senningerberg, Lou Hemmer (Quai 2, a 74 m dall'hotel) fino a Gare Centrale (16 minuti)", cerca: "" },
         { ora: "mattina", titolo: "Castello di Vianden", nota: "Aperto dalle 10:00. Ultimo ingresso 30 minuti prima della chiusura", cerca: "Vianden Castle" },
         { ora: "pomeriggio", titolo: "Passeggiata nel paese e pranzo", nota: "Pranzo da Madame Mariannè, vedi scheda Luoghi", cerca: "Vianden Luxembourg" },
         { ora: "sera", titolo: "Cena a Vianden e rientro", nota: "Cena all'Auberge Aal Veinen Beim Hunn. Verificate l'ultimo bus per il rientro", cerca: "Auberge Aal Veinen Beim Hunn Vianden" }
@@ -55,7 +55,7 @@ const TRIP = {
       titolo: "Rientro",
       voci: [
         { ora: "7:00 circa", titolo: "Sveglia e colazione in hotel", nota: "Colazione in hotel prima della partenza", cerca: "" },
-        { ora: "verso le 8:15", titolo: "Partenza dall'hotel per l'aeroporto", nota: "Check-out entro le 12:00. A piedi circa 10 minuti fino al terminal (arrivo circa 8:25). Davanti all'hotel c'è una fermata dell'autobus, ma la linea non è confermata: il percorso sicuro è a piedi. Chiedete in reception se c'è la navetta gratuita", cerca: "ibis budget Luxembourg Aéroport" },
+        { ora: "verso le 8:15", titolo: "Partenza dall'hotel per l'aeroporto", nota: "Check-out entro le 12:00. A piedi circa 10 minuti fino al terminal (arrivo circa 8:25). Davanti all'hotel c'è la fermata Senningerberg, Lou Hemmer, ma il bus 29 va verso la Gare Centrale e non al terminal: il percorso sicuro è a piedi. Chiedete in reception se c'è la navetta gratuita", cerca: "ibis budget Luxembourg Aéroport" },
         { ora: "10:10", titolo: "Volo per Napoli", nota: "Verificate sul sito easyJet l'anticipo consigliato per il check-in e il bagaglio", cerca: "Aeroporto di Lussemburgo" }
       ]
     }
