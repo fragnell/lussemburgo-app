@@ -1,0 +1,95 @@
+// ============================================================
+//  APP: avvio, intestazione e navigazione tra le schede
+//  Per aggiornare il viaggio non serve toccare questo file:
+//  i dati stanno in trip-data.js (e le coordinate in js/route-data.js).
+// ============================================================
+
+const App = {
+  SCHEDE: [
+    { id: "itinerario", nome: "Itinerario", icona: "calendar" },
+    { id: "mappa", nome: "Mappa", icona: "map" },
+    { id: "meteo", nome: "Meteo", icona: "cloud" },
+    { id: "attrazioni", nome: "Attrazioni", icona: "star" },
+    { id: "luoghi", nome: "Luoghi", icona: "pin" },
+    { id: "biglietti", nome: "Biglietti", icona: "ticket" },
+    { id: "consigli", nome: "Consigli", icona: "bulb" },
+    { id: "utili", nome: "Utili", icona: "phone" }
+  ],
+  attiva: null,
+
+  avvia() {
+    this._intestazione();
+    this._barraSchede();
+
+    // Disegno di tutte le schede (la mappa si crea solo quando viene aperta)
+    Itinerary.render();
+    Attractions.render();
+    Places.render();
+    Tickets.render();
+    Info.renderConsigli();
+    Info.renderUtili();
+
+    // Il meteo ridisegna scheda Meteo e Itinerario quando arrivano i dati
+    document.addEventListener("meteo:aggiornato", () => {
+      WeatherView.render();
+      if (!Weather.stato.caricamento) Itinerary.render(); // l'itinerario cambia solo quando arrivano dati nuovi
+    });
+    Weather.init();
+
+    // Navigazione con l'hash (#/mappa) così funzionano il tasto Indietro e i link diretti.
+    // La barra "/" evita che il browser salti alla sezione con lo stesso id.
+    const daHash = () => this.vai(this._hash(), false);
+    window.addEventListener("hashchange", daHash);
+    window.addEventListener("popstate", daHash);
+    this.vai(this._hash() || "itinerario", false);
+  },
+
+  _hash() {
+    return location.hash.replace(/^#\/?/, "");
+  },
+
+  _intestazione() {
+    $("#titolo").textContent = TRIP.titolo;
+    // TRIP.date è ancora "DA DEFINIRE": in quel caso mostro le date del viaggio
+    const date = /DA DEFINIRE/.test(TRIP.date) ? ROUTE_DATA.dateTesto : TRIP.date;
+    $("#sottotitolo").textContent = `${date} · ${ROUTE_DATA.persone} persone`;
+
+    const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+    const inizio = new Date(ROUTE_DATA.dateISO[0] + "T00:00:00");
+    const fine = new Date(ROUTE_DATA.dateISO[ROUTE_DATA.dateISO.length - 1] + "T00:00:00");
+    const giorni = Math.round((inizio - oggi) / 86400000);
+    let testo = "";
+    if (giorni > 1) testo = `Mancano ${giorni} giorni alla partenza`;
+    else if (giorni === 1) testo = "Si parte domani!";
+    else if (oggi <= fine) testo = `Giorno ${1 - giorni} di ${ROUTE_DATA.dateISO.length}: buon viaggio!`;
+    $("#countdown").textContent = testo;
+  },
+
+  _barraSchede() {
+    $("#tabs").innerHTML = this.SCHEDE.map(s =>
+      `<button class="tab" role="tab" id="tab-${s.id}" data-tab="${s.id}" aria-controls="${s.id}" aria-selected="false">
+        ${icon(s.icona)}<span>${s.nome}</span></button>`).join("");
+    $$("#tabs .tab").forEach(b => b.addEventListener("click", () => this.vai(b.dataset.tab)));
+  },
+
+  // Mostra una scheda. aggiornaHash = false quando la chiamata arriva già dall'hash
+  vai(id, aggiornaHash = true) {
+    if (!this.SCHEDE.some(s => s.id === id)) id = "itinerario";
+    if (aggiornaHash && this._hash() !== id) {
+      history.pushState(null, "", "#/" + id);
+    }
+    if (this.attiva === id) return;
+    this.attiva = id;
+    $$("#tabs .tab").forEach(b => {
+      const on = b.dataset.tab === id;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", String(on));
+      if (on) b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    });
+    $$(".panel").forEach(p => p.classList.toggle("active", p.id === id));
+    if (id === "mappa") MapView.attiva();
+    window.scrollTo({ top: Math.min(window.scrollY, $("#tabs").offsetTop), behavior: "auto" });
+  }
+};
+
+App.avvia();

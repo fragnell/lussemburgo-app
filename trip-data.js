@@ -1,0 +1,172 @@
+// ============================================================
+//  DATI DEL VIAGGIO — modifica qui itinerario, luoghi e consigli
+//  Tutto ciò che è marcato "DA DEFINIRE" va sostituito con i dati reali.
+// ============================================================
+
+const TRIP = {
+  titolo: "Lussemburgo con gli amici",
+  date: "DA DEFINIRE (es. 10–14 dicembre 2026)",
+  alloggio: {
+    nome: "ibis budget Luxembourg Aéroport",
+    indirizzo: "Route de Trèves, L-2632 Findel, Lussemburgo",
+    checkIn: "possibile dalle 15:00. All'arrivo alle 9:10 lasciate i bagagli alla reception",
+    checkOut: "entro le 12:00",
+    prenotazione: "DA DEFINIRE — numero di conferma"
+  },
+  partecipanti: ["DA DEFINIRE"],
+
+  // Itinerario giorno per giorno. Ogni voce: ora, titolo, nota, cerca (testo per Google Maps)
+  itinerario: [
+    {
+      giorno: "Giovedì 10 dic",
+      titolo: "Arrivo e primo giro in centro",
+      voci: [
+        { ora: "circa 9:30", titolo: "Dall'aeroporto all'ibis budget", nota: "Solo bagaglio a mano: niente ritiro bagagli. A piedi dal terminal circa 10 minuti. Lasciate le borse alla reception (circa 10 minuti), poi check-in dalle 15:00. Giovedì è prevista pioggia: portate l'ombrello", cerca: "ibis budget Luxembourg Aéroport" },
+        { ora: "10:30", titolo: "Tram T1 dall'aeroporto a Hamilius (centro)", nota: "La fermata è davanti al terminal. Salite sul tram in direzione 'Gasperich, Stadion' e scendete a Hamilius dopo circa 25 minuti. Passa ogni 8–10 minuti, gratuito", cerca: "Hamilius Luxembourg" },
+        { ora: "11:00", titolo: "Centro: Place Guillaume II, Grand-Rue e Cattedrale Notre-Dame", nota: "La cattedrale è aperta dalle 8:00 alle 18:00 (orari estivi 2026)", cerca: "Cathedrale Notre-Dame Luxembourg" },
+        { ora: "12:30", titolo: "Pranzo: Bistrot Presse", nota: "Tradizionale lussemburghese, aperto tutti i giorni 10:00–23:30. Prenotate se possibile", cerca: "Bistrot Presse 24 Rue du Marché-aux-Herbes Luxembourg" },
+        { ora: "pomeriggio", titolo: "Passeggiata nel Grund", nota: "Dal centro si scende al Grund a piedi o con l'ascensore pubblico. Quartiere basso lungo l'Alzette", cerca: "Grund Luxembourg City" },
+        { ora: "18:15", titolo: "Tram di rientro dal centro all'hotel", nota: "Da Hamilius, tram in direzione 'Findel - Luxembourg Airport' (circa 25 minuti, passa ogni 8–10 minuti). Scendete al terminal e a piedi fino all'hotel (circa 10 minuti). Check-in dalle 15:00, bagagli dalla reception", cerca: "ibis budget Luxembourg Aéroport" },
+        { ora: "19:30", titolo: "Cena all'Airfield Living", nota: "Arrivate al ristorante verso le 19:00 (circa 10 minuti dall'hotel). Prenotate per 5 persone", cerca: "Airfield Living 6 Rue de Trèves Findel Luxembourg" }
+      ]
+    },
+    {
+      giorno: "Venerdì 11 dic",
+      titolo: "Città alta e fortificazioni",
+      voci: [
+        { ora: "mattina", titolo: "Casematte del Bock", nota: "Gallerie scavate nella roccia, in Montée de Clausen. Orari e prezzi nella scheda Attrazioni", cerca: "Bock Casemates Luxembourg" },
+        { ora: "12:30", titolo: "Pranzo: Mousel's Cantine", nota: "Nel Grund, a pochi passi dal Bock. Cucina tradizionale. Aperto lunedì–sabato 11:45–14:00 e 18:00–22:00", cerca: "Restaurant Mousel's Cantine 46 Montée de Clausen Luxembourg" },
+        { ora: "pomeriggio", titolo: "Chemin de la Corniche", nota: "Dal Bock si sale a piedi verso la passeggiata panoramica (scale e salite)", cerca: "Chemin de la Corniche Luxembourg" },
+        { ora: "sera", titolo: "Mercatini / luci natalizie", nota: "Winterlights fino al 3 gennaio 2027. Orari nella scheda Attrazioni", cerca: "Luxembourg City Christmas market" }
+      ]
+    },
+    {
+      giorno: "Sabato 12 dic",
+      titolo: "Vianden: castello e paese",
+      voci: [
+        { ora: "mattina", titolo: "Treno Lussemburgo → Ettelbruck, poi bus 180 per Vianden", nota: "Circa 1,5 ore in totale. Verificate le coincidenze del sabato", cerca: "" },
+        { ora: "mattina", titolo: "Castello di Vianden", nota: "Aperto dalle 10:00. Ultimo ingresso 30 minuti prima della chiusura", cerca: "Vianden Castle" },
+        { ora: "pomeriggio", titolo: "Passeggiata nel paese e pranzo", nota: "Pranzo da Madame Mariannè, vedi scheda Luoghi", cerca: "Vianden Luxembourg" },
+        { ora: "sera", titolo: "Cena a Vianden e rientro", nota: "Cena all'Auberge Aal Veinen Beim Hunn. Verificate l'ultimo bus per il rientro", cerca: "Auberge Aal Veinen Beim Hunn Vianden" }
+      ]
+    },
+    {
+      giorno: "Domenica 13 dic",
+      titolo: "Rientro",
+      voci: [
+        { ora: "7:00 circa", titolo: "Sveglia e colazione in hotel", nota: "Colazione in hotel prima della partenza", cerca: "" },
+        { ora: "verso le 8:15", titolo: "Partenza dall'hotel per l'aeroporto", nota: "Check-out entro le 12:00. A piedi circa 10 minuti fino al terminal (arrivo circa 8:25). Davanti all'hotel c'è una fermata dell'autobus, ma la linea non è confermata: il percorso sicuro è a piedi. Chiedete in reception se c'è la navetta gratuita", cerca: "ibis budget Luxembourg Aéroport" },
+        { ora: "10:10", titolo: "Volo per Napoli", nota: "Verificate sul sito easyJet l'anticipo consigliato per il check-in e il bagaglio", cerca: "Aeroporto di Lussemburgo" }
+      ]
+    }
+  ],
+
+  // Luoghi da segnare sulla mappa (usati nella scheda "Luoghi")
+  luoghi: [
+    { nome: "Place Guillaume II", tipo: "Piazza centrale", note: "Punto di ritrovo facile da raggiungere", cerca: "Place Guillaume II Luxembourg" },
+    { nome: "Stazione centrale", tipo: "Trasporti", note: "Bus e treni", cerca: "Gare de Luxembourg" },
+    { nome: "Ristorante — DA DEFINIRE", tipo: "Cena", note: "Indirizzo e orario prenotazione", cerca: "" }
+  ],
+
+  // Consigli pratici (da verificare prima della partenza)
+  consigli: [
+    { categoria: "Trasporti", testo: "Verifica sul sito ufficiale se i mezzi pubblici sono ancora gratuiti per tutti (fino a oggi lo erano) e scarica l'app dei trasporti." },
+    { categoria: "Trasporti", testo: "In città molti tratti sono in salita o a gradini: scegli scarpe comode." },
+    { categoria: "Lingue", testo: "Si parla lussemburghese, francese e tedesco; l'inglese è molto diffuso." },
+    { categoria: "Soldi", testo: "Valuta: euro. Porta comunque una carta, molti posti accettano carte." },
+    { categoria: "Meteo", testo: "A dicembre fa freddo e può ghiacciare: strati, guanti e giacca impermeabile." },
+    { categoria: "Shopping", testo: "Molti negozi chiudono presto la domenica: controlla prima gli orari." }
+  ],
+
+  // Cose da portare (checklist, lo stato viene salvato su questo dispositivo)
+  daPortare: [
+    "Documento d'identità valido",
+    "Caricabatterie e power bank",
+    "Scarpe comode e impermeabile",
+    "Guanti e cappello",
+    "Farmaci personali",
+    "Copia offline dei biglietti (già caricati in app)"
+  ],
+
+  // Meteo: previsione salvata a mano (le app ospitate non possono collegarsi a servizi meteo esterni)
+  meteo: {
+    aggiornato: "6 dicembre 2026",
+    link: "https://www.windy.com/49.612/6.132",
+    giorni: [
+      { giorno: "Dom 6 dic", max: 2.5, min: -3.7, prob: 10, tipo: "pioggia leggera", nota: "" },
+      { giorno: "Lun 7 dic", max: 0.0, min: -3.1, prob: 10, tipo: "nuvoloso", nota: "" },
+      { giorno: "Mar 8 dic", max: -0.1, min: -2.1, prob: 10, tipo: "nevischio", nota: "" },
+      { giorno: "Mer 9 dic", max: 6.3, min: 0.2, prob: 25, tipo: "pioggia", nota: "" },
+      { giorno: "Gio 10 dic", max: 7.8, min: 4.3, prob: 70, tipo: "pioggia", nota: "Giornata più piovosa (circa 10 mm). Raffiche fino a 40 km/h: ombrello e giacca impermeabile" },
+      { giorno: "Ven 11 dic", max: 4.9, min: 0.0, prob: 15, tipo: "neve leggera", nota: "Passeggiate all'aperto: giornata migliore per Bock, Corniche e Grund" },
+      { giorno: "Sab 12 dic", max: 2.6, min: -1.0, prob: 10, tipo: "neve leggera", nota: "Giornata di Vianden: strati e scarpe adatte a neve o ghiaccio" },
+      { giorno: "Dom 13 dic", max: 1.6, min: -1.8, prob: 10, tipo: "neve leggera", nota: "Giorno di partenza" }
+    ]
+  },
+
+  // Attrazioni: orari e prezzi raccolti dai siti ufficiali/turistici il 6 dicembre 2026
+  attrazioni: [
+    {
+      nome: "Casematte del Bock",
+      sito: "https://www.visitluxembourg.com/place/bock-casemates-luxembourg",
+      orari: "Ingresso libero 7 giorni su 7, a intervalli di 15 minuti negli orari di apertura. Orari di dicembre non trovati: verificate prima. Visita guidata del sabato con orari 11:30 e 14:30 (dati pubblicati fino al 5 dicembre)",
+      prezzi: "Visita guidata: adulti €20, studenti e over 60 €16, bambini 4–12 anni €10. Visita libera: prezzo 2026 non trovato",
+      note: "Prenotazione consigliata per la visita guidata (massimo 20 persone)"
+    },
+    {
+      nome: "Cattedrale Notre-Dame",
+      sito: "https://www.visitluxembourg.com/place/cathedrale-notre-dame",
+      orari: "Lun–sab 8:00–18:00, domenica 8:00–19:00 (dati estivi 2026). Qualche fonte la dà chiusa la domenica: verificate",
+      prezzi: "Ingresso gratuito",
+      note: ""
+    },
+    {
+      nome: "Museo di Storia Naturale (natur musée)",
+      sito: "https://mnhn.public.lu/en/planifiez-votre-visite/horaire-tarifs-acces.html",
+      orari: "Giovedì–sabato 10:00–18:00. Domenica e lunedì chiuso (dati ottobre 2026)",
+      prezzi: "Adulti €7, gruppi (minimo 10 persone) €5. Prezzo bambini non trovato. Gratuito con LuxembourgPass",
+      note: "Alternativa al maltempo"
+    },
+    {
+      nome: "Ascensore panoramico del Pfaffenthal",
+      sito: "https://www.visitluxembourg.com/en/place/misc/panoramic-elevator-of-the-pfaffenthal",
+      orari: "Tutti i giorni 5:45–1:00. Manutenzione il primo lunedì del mese (7 dicembre, fuori dal viaggio)",
+      prezzi: "Gratuito",
+      note: ""
+    },
+    {
+      nome: "Castello di Vianden",
+      sito: "https://new.castle-vianden.lu/gb/?p=57764",
+      orari: "Tutti i giorni dalle 10:00. Chiuso 25 dicembre e 1 gennaio. Ultimo ingresso 30 minuti prima della chiusura. Per il 12 dicembre dato indicativo 10:00–16:00",
+      prezzi: "Adulti €13, bambini 6–12 anni €4, sotto i 6 anni gratis, studenti 13–25 anni con tesserino €7. Audioguida €2. Gratuito con LuxembourgPass",
+      note: "Gita del sabato 12 dicembre. Funivia per il castello: non verificata per dicembre"
+    },
+    {
+      nome: "Winterlights: mercatini di Natale",
+      sito: "https://www.vdl.lu/en/visiting/leisure-and-recreation/festivals-fairs-and-events/winterlights-0",
+      orari: "Dal 20 novembre 2026 al 3 gennaio 2027. Mercato Staater Maart su Place Guillaume II: mercoledì e sabato 7:30–14:00",
+      prezzi: "Ingresso libero per i mercatini (non verificato in modo esplicito). Attività per bambini e giostre a pagamento",
+      note: "Il 12 dicembre, tra le 15 e le 17, è prevista un'esibizione di banda in una piazza dei mercatini (fonte non ufficiale)"
+    }
+  ],
+
+  // Ristoranti scelti per zona e giorno (valutazioni e orari da Google Maps, 6 dicembre 2026)
+  ristoranti: [
+    { giorno: "Gio 10", zona: "Findel, vicino all'hotel", nome: "Airfield Living", tipo: "Ristorante moderno", voto: 4.6, orari: "Giovedì–domenica pranzo 12:00–13:30, cena dalle 19:00", nota: "Comodo per il pranzo dopo l'arrivo", telefono: "", cerca: "Airfield Living 6 Rue de Trèves Findel Luxembourg" },
+    { giorno: "Gio 10", zona: "Ville-Haute (centro)", nome: "Les Copains d'Abord", tipo: "Francese / europeo", voto: 4.6, orari: "Lunedì–venerdì 18:30–21:45, sabato 12:00–14:00 e 18:30–21:45, domenica chiuso", nota: "Porzioni abbondanti. Prenotate: la sera è piena", telefono: "+352 26 20 02 73", cerca: "Les Copains d'Abord 24 Rue de l'Eau Luxembourg" },
+    { giorno: "Gio 10", zona: "Ville-Haute (alternativa)", nome: "Bistrot Presse", tipo: "Tradizionale lussemburghese e bistrot", voto: 4.6, orari: "Tutti i giorni 10:00–23:30", nota: "Di fronte al Palazzo Granducale. Piatti tradizionali", telefono: "+352 27 74 30 60", cerca: "Bistrot Presse 24 Rue du Marché-aux-Herbes Luxembourg" },
+    { giorno: "Ven 11", zona: "Grund (pranzo)", nome: "Mousel's Cantine", tipo: "Tradizionale lussemburghese", voto: 4.0, orari: "Lunedì–sabato 11:45–14:00 e 18:00–22:00, domenica chiuso", nota: "Piatti tipici come i kniddelen e le salsicce al vino. Terrazza tranquilla", telefono: "+352 27 67 23 42", cerca: "Restaurant Mousel's Cantine 46 Montée de Clausen Luxembourg" },
+    { giorno: "Ven 11", zona: "Grund (cena)", nome: "Notaro", tipo: "Pizzeria italiana", voto: 4.4, orari: "Mercoledì–domenica pranzo 12:00–14:00 e cena 19:00–22:00 (sabato solo cena), lunedì e martedì chiuso", nota: "Opzione di cucina italiana, con pizza e pasta", telefono: "", cerca: "Notaro 149 Rue de la Tour Jacob Luxembourg" },
+    { giorno: "Ven 11", zona: "Grund (cena alternativa)", nome: "The First Floor", tipo: "Cucina europea e cocktail", voto: 4.8, orari: "Mercoledì–sabato 18:00–01:00, lunedì, martedì e domenica chiuso", nota: "Più costoso: alcune recensioni segnalano conti alti. Prenotate", telefono: "+352 26 20 38 53", cerca: "The First Floor 4 Bisserweg Luxembourg" },
+    { giorno: "Sab 12", zona: "Vianden (pranzo)", nome: "Madame Mariannè", tipo: "Bistrot: pasta, grigliate, cucina semplice", voto: 4.5, orari: "Martedì, mercoledì e venerdì–domenica 11:00–21:00. Lunedì e giovedì chiuso", nota: "Sulla riva del fiume, sotto il castello. Servizio veloce", telefono: "+352 27 99 17 06", cerca: "Madame Mariannè 1 Rue du Vieux Marché Vianden" },
+    { giorno: "Sab 12", zona: "Vianden (cena)", nome: "Auberge Aal Veinen Beim Hunn", tipo: "Grigliate e cucina tradizionale", voto: 4.6, orari: "Sabato e domenica 10:00–01:00", nota: "Ottima per il gruppo: nelle recensioni un gruppo di 12 è stato accolto senza prenotazione. Prenotate comunque", telefono: "", cerca: "Auberge Aal Veinen Beim Hunn 114 Grand-Rue Vianden" },
+    { giorno: "Sab 12", zona: "Vianden (cena alternativa)", nome: "Hot Stone Chalet", tipo: "Pietra calda e grigliate", voto: 4.1, orari: "Sabato 10:00–15:00 e 18:00–21:30, domenica 10:00–15:00 e 18:00–21:30", nota: "Prenotate in anticipo: nelle recensioni il servizio serale è lento senza prenotazione", telefono: "", cerca: "Restaurant Hot Stone Chalet 37 Rue du Sanatorium Vianden" }
+  ],
+
+  // Numeri utili (verifica prima di partire)
+  emergenze: [
+    { nome: "Numero unico emergenze (Europa)", numero: "112" },
+    { nome: "Polizia Lussemburgo", numero: "113" },
+    { nome: "ibis budget Luxembourg Aéroport", numero: "+352 42 26 13 10" }
+  ]
+};

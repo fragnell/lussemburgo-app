@@ -1,0 +1,220 @@
+// ============================================================
+//  MAPPA: Leaflet + OpenStreetMap, tappe numerate e percorsi
+//  colorati per giornata, elenco dei tratti con km e minuti
+// ============================================================
+
+const MapView = {
+  map: null,
+  gruppi: [],          // un layer group per giorno
+  marker: [],          // marker[giorno][voce]
+  tratti: [],          // tratti[giorno] = [{...tratto, ris, layer}]
+  giorno: -1,          // giorno selezionato (-1 = tutti)
+  _pronta: false,
+
+  // Struttura HTML della scheda (una sola volta)
+  _scheletro() {
+    const chip = (i, testo) => `<button class="chip" data-giorno="${i}" style="--day:${ROUTE_DATA.coloriGiorni[i] || "var(--accent)"}">${testo}</button>`;
+    $("#mappa").innerHTML = `
+      <div class="section-head"><h2>Mappa e percorsi</h2></div>
+      <div class="chips" id="map-days">
+        ${chip(-1, "Tutti")}
+        ${TRIP.itinerario.map((g, i) => chip(i, esc(g.giorno.replace(/ dic$/, "")))).join("")}
+      </div>
+      <div class="map-wrap">
+        <div id="leaflet" aria-label="Mappa"></div>
+        <button class="map-fab" id="gps-btn" aria-pressed="false">${icon("locate")}<span>Dove sono</span></button>
+      </div>
+      <div id="gps-info"></div>
+      <div class="legend">
+        <span><i class="lg lg-piedi"></i>a piedi (strade reali)</span>
+        <span><i class="lg lg-tram"></i>tram T1 (indicativo)</span>
+        <span><i class="lg lg-auto"></i>treno / bus (approssimato col percorso in auto)</span>
+      </div>
+      <div id="map-warn"></div>
+      <div id="legs"></div>
+      <p class="attrib">Mappa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> ·
+        percorsi <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> (a piedi: routing.openstreetmap.de, FOSSGIS)</p>`;
+
+    $$("#map-days .chip").forEach(c => c.addEventListener("click", () => this.mostra(Number(c.dataset.giorno))));
+    GPS.collega($("#gps-btn"));
+  },
+
+  // Chiamata quando la scheda diventa visibile (Leaflet ha bisogno delle dimensioni reali)
+  attiva() {
+    if (!this._pronta) this._crea();
+    if (this.map) setTimeout(() => this.map.invalidateSize(), 50);
+  },
+
+  _crea() {
+    this._pronta = true;
+    this._scheletro();
+    if (typeof L === "undefined") {
+      $("#leaflet").innerHTML = `<p class="map-error">${icon("alert")} Impossibile caricare la mappa (libreria Leaflet non raggiungibile). Controlla la connessione e ricarica la pagina.</p>`;
+      return;
+    }
+    this.map = L.map("leaflet", { zoomControl: true, tap: true }).setView([49.611, 6.13], 13);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(this.map);
+
+    TRIP.itinerario.forEach((g, gi) => {
+      this.gruppi[gi] = L.layerGroup().addTo(this.map);
+      this.marker[gi] = [];
+      this._marcatori(gi);
+      this.tratti[gi] = Routing.pianifica(gi).map(t => ({ ...t, ris: null, layer: null }));
+    });
+    this._elencoTratti();
+    this.mostra(this.giorno);
+    this._calcolaTutto();
+  },
+
+  // Marker numerati per le tappe del giorno
+  _marcatori(gi) {
+    const cfg = ROUTE_DATA.giorni[gi];
+    if (!cfg) return;
+    const colore = ROUTE_DATA.coloriGiorni[gi];
+    cfg.voci.forEach((v, vi) => {
+      const p = ROUTE_DATA.punti[v.punto];
+      const voce = TRIP.itinerario[gi].voci[vi];
+      const ico = L.divIcon({
+        className: "",
+        html: `<div class="pin" style="--day:${colore}"><span>${vi + 1}</span></div>`,
+        iconSize: [30, 38], iconAnchor: [15, 36], popupAnchor: [0, -32]
+      });
+      const m = L.marker(p.pos, { icon: ico, title: voce.titolo, riseOnHover: true })
+        .bindPopup(`<div class="popup">
+          <span class="popup-day" style="color:${colore}">${esc(TRIP.itinerario[gi].giorno)} · ${esc(voce.ora)}</span>
+          <b>${esc(voce.titolo)}</b>
+          <span class="muted small">${esc(p.nome)}</span>
+          ${voce.cerca ? `<a href="${mapsLink(voce.cerca)}" target="_blank" rel="noopener">Apri in Google Maps</a>` : ""}
+        </div>`);
+      m.addTo(this.gruppi[gi]);
+      this.marker[gi][vi] = m;
+    });
+  },
+
+  // Calcola i percorsi uno per volta e li disegna appena arrivano
+  async _calcolaTutto() {
+    for (let gi = 0; gi < this.tratti.length; gi++) {
+      for (const t of this.tratti[gi]) {
+        t.ris = await Routing.calcola(t);
+        this._disegna(gi, t);
+        this._elencoTratti();
+      }
+    }
+  },
+
+  _disegna(gi, t) {
+    const colore = ROUTE_DATA.coloriGiorni[gi];
+    const stile = { color: colore, weight: 5, opacity: 0.85, lineCap: "round", lineJoin: "round" };
+    if (t.modo === "tram") Object.assign(stile, { dashArray: "1 10", weight: 6 });
+    else if (t.modo !== "piedi") Object.assign(stile, { dashArray: "12 9", weight: 4 });
+    if (t.ris.esito === "retta") Object.assign(stile, { dashArray: "4 8", opacity: 0.6, weight: 3 });
+
+    t.layer = L.polyline(t.ris.coords, stile)
+      .bindTooltip(`${MODI[t.modo].label} · ${this._stat(t)}${this._badgeTesto(t)}`, { sticky: true })
+      .addTo(this.gruppi[gi]);
+    // Fermate del tram come piccoli cerchi
+    if (t.modo === "tram") {
+      t.ris.coords.forEach(c => L.circleMarker(c, { radius: 3, color: colore, weight: 2, fillColor: "#fff", fillOpacity: 1 }).addTo(this.gruppi[gi]));
+    }
+  },
+
+  _stat(t) {
+    const r = t.ris;
+    const stima = r.esito === "retta" || (r.esito === "indicativo" && !r.minutiDaItinerario) ? " (stima)" : "";
+    return `${fmtKm(r.km)} · ${fmtMin(r.min)}${stima}`;
+  },
+
+  _badgeTesto(t) {
+    return { approssimato: " · approssimato", indicativo: " · indicativo", retta: " · linea retta" }[t.ris.esito] || "";
+  },
+
+  // Elenco dei tratti sotto la mappa
+  _elencoTratti() {
+    const giorni = this.giorno < 0 ? TRIP.itinerario.map((_, i) => i) : [this.giorno];
+    let rette = 0;
+    let html = "";
+    giorni.forEach(gi => {
+      const lista = this.tratti[gi] || [];
+      if (!lista.length) return;
+      html += `<h3 class="legs-day" style="--day:${ROUTE_DATA.coloriGiorni[gi]}"><span class="day-dot"></span>${esc(TRIP.itinerario[gi].giorno)} — ${esc(TRIP.itinerario[gi].titolo)}</h3><ul class="legs">`;
+      lista.forEach((t, ti) => {
+        if (t.ris && t.ris.esito === "retta") rette++;
+        const badge = !t.ris ? `<span class="badge">calcolo…</span>` : {
+          approssimato: `<span class="badge badge-info">approssimato: percorso in auto</span>`,
+          indicativo: `<span class="badge badge-info">indicativo</span>`,
+          retta: `<span class="badge badge-warn">linea retta</span>`
+        }[t.ris.esito] || "";
+        html += `<li><button class="leg" data-leg="${gi}-${ti}" style="--day:${ROUTE_DATA.coloriGiorni[gi]}">
+          <span class="leg-ico">${icon(MODI[t.modo].icona)}</span>
+          <span class="leg-text"><b>${esc(t.nomeDa)} → ${esc(t.nomeA)}</b>
+          <span class="muted small">${MODI[t.modo].label}${t.ris ? " · " + this._stat(t) : ""} ${badge}</span></span>
+        </button></li>`;
+      });
+      html += `</ul>`;
+    });
+    $("#legs").innerHTML = html;
+    $("#map-warn").innerHTML = rette ? `<p class="notice notice-warn">${icon("alert")} Il servizio di routing non ha risposto per ${rette} tratt${rette > 1 ? "i" : "o"}: è disegnata la linea retta con distanza in linea d'aria e tempo stimato.
+      <button class="btn btn-small" id="routing-riprova">Riprova</button></p>` : "";
+    const rb = $("#routing-riprova");
+    if (rb) rb.addEventListener("click", () => this._riprova());
+    $$("#legs .leg").forEach(b => b.addEventListener("click", () => {
+      const [gi, ti] = b.dataset.leg.split("-").map(Number);
+      const t = this.tratti[gi][ti];
+      if (t.layer) { this.map.fitBounds(t.layer.getBounds(), { padding: [40, 40] }); t.layer.openTooltip(); }
+      $("#leaflet").scrollIntoView({ behavior: "smooth", block: "center" });
+    }));
+  },
+
+  // Ricalcola solo i tratti disegnati in linea retta
+  async _riprova() {
+    for (let gi = 0; gi < this.tratti.length; gi++) {
+      for (const t of this.tratti[gi]) {
+        if (!t.ris || t.ris.esito !== "retta") continue;
+        this.gruppi[gi].removeLayer(t.layer);
+        t.ris = null;
+        this._elencoTratti();
+        t.ris = await Routing.calcola(t);
+        this._disegna(gi, t);
+        this._elencoTratti();
+      }
+    }
+  },
+
+  // Mostra un giorno (o tutti, con -1) e, se indicata, apre il popup di una tappa
+  mostra(giorno, voce = null) {
+    if (!this._pronta) { this.giorno = giorno; this.attiva(); }
+    this.giorno = giorno;
+    $$("#map-days .chip").forEach(c => c.classList.toggle("active", Number(c.dataset.giorno) === giorno));
+    if (!this.map) return;
+    this.gruppi.forEach((g, i) => {
+      const vis = giorno < 0 || i === giorno;
+      if (vis && !this.map.hasLayer(g)) g.addTo(this.map);
+      if (!vis && this.map.hasLayer(g)) this.map.removeLayer(g);
+    });
+    this._elencoTratti();
+    setTimeout(() => {
+      this.map.invalidateSize();
+      if (voce != null && this.marker[giorno] && this.marker[giorno][voce]) {
+        const m = this.marker[giorno][voce];
+        this.map.setView(m.getLatLng(), 16);
+        m.openPopup();
+      } else {
+        this.map.fitBounds(this._limiti(giorno), { padding: [30, 30] });
+      }
+    }, 60);
+  },
+
+  // Rettangolo che contiene le tappe del giorno (o di tutto il viaggio)
+  _limiti(giorno) {
+    const punti = [];
+    ROUTE_DATA.giorni.forEach((cfg, gi) => {
+      if (giorno >= 0 && gi !== giorno) return;
+      punti.push(ROUTE_DATA.punti[cfg.partenza].pos);
+      cfg.voci.forEach(v => punti.push(ROUTE_DATA.punti[v.punto].pos));
+    });
+    return L.latLngBounds(punti);
+  }
+};

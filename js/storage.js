@@ -1,0 +1,81 @@
+// ============================================================
+//  STORAGE: localStorage (stato e cache) e IndexedDB (file biglietti)
+//  Tutto resta solo sul dispositivo di chi usa l'app.
+// ============================================================
+
+const Store = {
+  // Chiavi usate in localStorage (le prime tre sono compatibili con la versione precedente)
+  KEYS: {
+    fatte: "lux-done-v1",      // tappe spuntate come fatte
+    extra: "lux-extra-v1",     // voci aggiunte a mano all'itinerario
+    valigia: "lux-pack-v1",    // checklist "Cose da portare"
+    meteo: "lux-meteo-v1",     // cache risposta Open-Meteo
+    rotte: "lux-rotte-v2"      // cache percorsi OSRM
+  },
+
+  // Legge un JSON; se localStorage non è disponibile restituisce il valore di riserva
+  load(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  },
+
+  save(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      return false; // spazio esaurito o modalità privata
+    }
+  },
+
+  // ---------- Tappe fatte ----------
+  isFatta(id) {
+    return !!this.load(this.KEYS.fatte, {})[id];
+  },
+  setFatta(id, valore) {
+    const d = this.load(this.KEYS.fatte, {});
+    if (valore) d[id] = true; else delete d[id];
+    this.save(this.KEYS.fatte, d);
+  }
+};
+
+// ---------- IndexedDB per i biglietti ----------
+// Stesso database della versione precedente: i file già caricati restano visibili.
+const TicketDB = {
+  NAME: "lux-trip-db",
+  STORE: "biglietti",
+  _db: null,
+
+  open() {
+    if (this._db) return this._db;
+    this._db = new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) return reject(new Error("IndexedDB non disponibile"));
+      const req = indexedDB.open(this.NAME, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore(this.STORE, { keyPath: "id" });
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    return this._db;
+  },
+
+  // Esegue un'operazione sullo store e restituisce il risultato
+  async _run(mode, fn) {
+    const db = await this.open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(this.STORE, mode);
+      const req = fn(tx.objectStore(this.STORE));
+      tx.oncomplete = () => resolve(req ? req.result : undefined);
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  },
+
+  all() { return this._run("readonly", s => s.getAll()); },
+  get(id) { return this._run("readonly", s => s.get(id)); },
+  put(item) { return this._run("readwrite", s => s.put(item)); },
+  remove(id) { return this._run("readwrite", s => s.delete(id)); }
+};
