@@ -5,7 +5,7 @@ attrazioni, ristoranti, biglietti e numeri utili. Funziona nel browser del telef
 
 ## Come aprirla
 
-1. Apri il link che vi è stato mandato (es. `https://NOME-UTENTE.github.io/lussemburgo-app/`) con **Safari** su iPhone o **Chrome** su Android.
+1. Apri il link **https://fragnell.github.io/lussemburgo-app/** con **Safari** su iPhone o **Chrome** su Android.
 2. Consiglio: aggiungila alla schermata Home, così si apre come un'app.
    - **iPhone:** pulsante Condividi (quadrato con la freccia) → *Aggiungi alla schermata Home*.
    - **Android:** menu ⋮ di Chrome → *Aggiungi a schermata Home* (o *Installa app*).
