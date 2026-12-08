@@ -9,17 +9,21 @@
 //   galleria: altre foto
 //   testo: [{ h: "titoletto", p: ["paragrafo", ...], ul: ["voce", ...] }]
 //     (nel testo **parola** diventa grassetto)
-//   box: [{ tipo, voci: [...] }] tipi: nonPerdere, curiosita, foto, assaggia, ludovica, pratico
+//   box: [{ tipo, voci: [...] }] tipi: nonPerdere, curiosita, foto, assaggia, ludovica, pratico, parole
+//     (i box "foto" e "ludovica" finiscono anche nelle pagine #/guida/foto e #/guida/ludovica)
 //   checklist: ["cosa da spuntare", ...] (facoltativa, salvata sul telefono)
-//   quiz: [{ d: domanda, r: [risposte], ok: indice giusto, spiega }]
+//   quiz: [{ d: domanda, r: [risposte], ok: indice giusto, spiega }] (usati anche nella sfida di gruppo)
+//   frasi: [[lingua "lb" o "fr", frase, pronuncia, significato], ...] con pulsante per ascoltarle
 //   punto: chiave di ROUTE_DATA.punti (pulsante "Sulla mappa"), cerca: testo per Google Maps
 //   fonti: [[nome, url], ...]
+//  L'ordine di lettura (e i link Precedente/Prossimo) segue l'ordine delle sezioni.
 // ============================================================
 
 const GUIDA = {
   aggiornata: "8 dicembre 2026",
   sezioni: [
     { id: "partenza", titolo: "Prima di partire", sottotitolo: "Zaino, aeroporto e arrivo" },
+    { id: "temi", titolo: "Da sapere", sottotitolo: "Cibo, lingue e buone maniere" },
     { id: "giovedi", titolo: "Giovedì 10", sottotitolo: "Centro storico e Grund", giorno: 0 },
     { id: "venerdi", titolo: "Venerdì 11", sottotitolo: "Fortezza, panorami e mercatini", giorno: 1 },
     { id: "sabato", titolo: "Sabato 12", sottotitolo: "Gita a Vianden", giorno: 2 },

@@ -24,6 +24,23 @@ cosa assaggiare e qualche idea per Ludovica. Ogni articolo ha:
 
 Nell'itinerario, sotto le tappe, il pulsante **Leggi** apre l'articolo giusto. Gli articoli letti vengono segnati con una spunta.
 
+Nella sezione **Da sapere** ci sono cibo e bevande, buone maniere e le **frasi utili** in lussemburghese e francese:
+toccando una frase il telefono la pronuncia (per il lussemburghese usa una voce tedesca, la più vicina disponibile).
+
+Sotto la copertina della Guida ci sono tre pagine speciali:
+
+- **Missioni di Ludovica:** piccole cacce al tesoro da spuntare durante il viaggio, più i consigli per lei presi dagli articoli;
+- **Angolo foto:** orari di alba, tramonto e ora blu e tutti i posti migliori per le foto;
+- **Sfida di gruppo:** quiz a turni con il telefono che passa di mano in mano. Si aggiungono i giocatori, si sceglie quante
+  domande a testa e chi vuole può avere la modalità **Facile** (domande semplici, pensate per Ludovica). Le domande si possono
+  far leggere ad alta voce.
+
+## Senza connessione
+
+Dopo la prima apertura con internet l'app resta salvata sul telefono (compare l'avviso «App salvata»): itinerario, Guida con
+foto, quiz e biglietti si aprono anche in aereo o senza rete. La mappa mostra solo le zone già guardate online; meteo e percorsi
+restano quelli scaricati l'ultima volta.
+
 ## Come attivare il GPS ("Dove sono" nella scheda Mappa)
 
 La prima volta il telefono chiede il permesso di usare la posizione: rispondete **Consenti**.
@@ -70,5 +87,7 @@ Non usate la navigazione privata (i file sparirebbero alla chiusura) e tenete co
 - **Coordinate e mezzi** per la mappa: `js/route-data.js` (stesso ordine delle voci di `trip-data.js`: se aggiungete una tappa, aggiungete anche qui il suo punto).
 - **Guida:** testi in `js/guide-data/` (`indice.js` per le sezioni, `articoli-*.js` per gli articoli, `foto.js` per le foto e i crediti, `svg.js` per le illustrazioni);
   foto da Wikimedia Commons ridimensionate in `img/guida/`, con autore e licenza mostrati sotto ogni immagine.
-- Codice: `js/app.js` (avvio e schede), `guide.js`, `itinerary.js`, `map.js`, `routing.js`, `gps.js`, `weather.js` + `weather-view.js`, `attractions.js`, `places.js`, `tickets.js`, `info.js`, `storage.js`, `ui.js`; stili in `css/`.
+  Pagine speciali in `js/guide-speciali.js` (missioni, angolo foto) e `js/sfida.js` (sfida di gruppo e domande extra).
+- **Uso offline:** `sw.js` salva i file elencati in `FILE`. Se aggiungete o rinominate un file, aggiornate quell'elenco e cambiate `VERSIONE`.
+- Codice: `js/app.js` (avvio, schede e registrazione di `sw.js`), `guide.js`, `itinerary.js`, `map.js`, `routing.js`, `gps.js`, `weather.js` + `weather-view.js`, `attractions.js`, `places.js`, `tickets.js`, `info.js`, `storage.js`, `ui.js`; stili in `css/`.
 - I file dei biglietti non vanno mai nel repository (vedi `.gitignore`).

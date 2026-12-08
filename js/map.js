@@ -55,6 +55,7 @@ const MapView = {
     this.map = L.map("leaflet", { zoomControl: true, tap: true }).setView([49.611, 6.13], 13);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
+      crossOrigin: true, // permette al service worker di salvare i tasselli per l'uso offline
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(this.map);
 

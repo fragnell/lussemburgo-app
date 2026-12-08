@@ -4,6 +4,35 @@
 //  i dati stanno in trip-data.js (e le coordinate in js/route-data.js).
 // ============================================================
 
+// ============================================================
+//  USO OFFLINE: registra sw.js, che salva l'app sul telefono
+//  (solo su https o in locale: è una regola dei browser)
+// ============================================================
+const Offline = {
+  pronta: false,
+
+  avvia() {
+    if (!("serviceWorker" in navigator)) return;
+    const locale = ["localhost", "127.0.0.1"].includes(location.hostname);
+    if (location.protocol !== "https:" && !locale) return;
+    const primaVolta = !navigator.serviceWorker.controller;
+    navigator.serviceWorker.register("sw.js")
+      .then(() => navigator.serviceWorker.ready)
+      .then(() => {
+        this.pronta = true;
+        this.segnala();
+        if (primaVolta) toast("App salvata: funziona anche senza connessione");
+      })
+      .catch(() => {}); // senza service worker l'app funziona lo stesso, solo online
+  },
+
+  // Riga "si legge anche senza connessione" nella copertina della Guida
+  segnala() {
+    const el = $("#guida-offline");
+    if (el) el.hidden = !this.pronta;
+  }
+};
+
 const App = {
   SCHEDE: [
     { id: "itinerario", nome: "Itinerario", icona: "calendar" },
@@ -46,6 +75,7 @@ const App = {
     window.addEventListener("hashchange", daHash);
     window.addEventListener("popstate", daHash);
     this.vai(this._hash() || "itinerario", false);
+    Offline.avvia();
   },
 
   _hash() {

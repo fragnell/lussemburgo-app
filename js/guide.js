@@ -2,7 +2,8 @@
 //  GUIDA: scheda con gli articoli sui luoghi del viaggio
 //  - elenco a "rivista" diviso per giorno (#/guida)
 //  - pagina dell'articolo (#/guida/<id>) con foto, box, checklist,
-//    mini quiz, fonti e lettura ad alta voce
+//    frasi da ascoltare, mini quiz, fonti e lettura ad alta voce
+//  - pagine speciali (#/guida/foto, ludovica, sfida): js/guide-speciali.js e js/sfida.js
 //  I testi stanno in js/guide-data/.
 // ============================================================
 
@@ -32,6 +33,11 @@ const Guide = {
     return GUIDA.articoli.filter(a => (a.tappe || []).some(t => t[0] === giorno && t[1] === voce));
   },
 
+  // Articoli nell'ordine di lettura: quello delle sezioni
+  ordinati() {
+    return GUIDA.sezioni.flatMap(s => GUIDA.articoli.filter(a => a.sezione === s.id));
+  },
+
   _sezione(a) {
     return GUIDA.sezioni.find(s => s.id === a.sezione) || {};
   },
@@ -48,6 +54,7 @@ const Guide = {
     (a.box || []).forEach(b => testi.push(...b.voci));
     (a.checklist || []).forEach(c => testi.push(c));
     (a.quiz || []).forEach(q => testi.push(q.d, ...q.r));
+    (a.frasi || []).forEach(f => testi.push(f[1], f[2], f[3]));
     (a.galleria || []).forEach(k => GUIDA_FOTO[k] && testi.push(GUIDA_FOTO[k].alt));
     const parole = testi.join(" ").split(/\s+/).filter(Boolean).length;
     return Math.max(1, Math.round(parole / 200));
@@ -72,14 +79,15 @@ const Guide = {
   },
 
   // ---------- Navigazione ----------
-  // Chiamata da App.vai: sotto = id dell'articolo oppure null per l'elenco
+  // Chiamata da App.vai: sotto = id dell'articolo o di una pagina speciale, null per l'elenco
   mostra(sotto) {
     Voce.ferma();
     const a = sotto ? this.articolo(sotto) : null;
-    if (a) {
+    const speciale = sotto ? GuidaSpeciali.pagine[sotto] : null;
+    if (a || speciale) {
       // Memorizzo dove ero nell'elenco per ritrovarlo tornando indietro
       if (App.attiva === "guida" && $("#guida .guide-list")) this._scrollElenco = window.scrollY;
-      this._articolo(a);
+      if (a) this._articolo(a); else speciale();
       scrollSubito(Math.min(window.scrollY, App.inizioSchede()));
     } else {
       this._elenco();
@@ -95,7 +103,7 @@ const Guide = {
 
   // ---------- Elenco ----------
   _elenco() {
-    const tutti = GUIDA.articoli;
+    const tutti = this.ordinati();
     const letti = tutti.filter(a => this.letto(a.id)).length;
     const prossimo = tutti.find(a => !this.letto(a.id));
 
@@ -111,8 +119,10 @@ const Guide = {
             <span class="small">${letti} di ${tutti.length} letti</span>
           </div>
           ${prossimo ? `<a class="btn" href="#/guida/${prossimo.id}">${icon("book")} ${letti ? "Continua" : "Inizia"}: ${esc(prossimo.titolo)}</a>` : `<p class="badge badge-ok">${icon("check")} Avete letto tutto!</p>`}
+          <p class="guide-offline small muted" id="guida-offline" hidden>${icon("offline")} Salvata sul telefono: si legge anche senza connessione</p>
         </div>
-      </header>`;
+      </header>
+      ${GuidaSpeciali.scorciatoie()}`;
 
     GUIDA.sezioni.forEach(s => {
       const lista = tutti.filter(a => a.sezione === s.id);
@@ -126,6 +136,7 @@ const Guide = {
 
     html += `<p class="attrib">Foto da Wikimedia Commons con autore e licenza indicati in ogni articolo · testi aggiornati al ${esc(GUIDA.aggiornata)}</p></div>`;
     $("#guida").innerHTML = html;
+    Offline.segnala();
   },
 
   _card(a) {
@@ -162,8 +173,9 @@ const Guide = {
   _articolo(a) {
     const colore = this._colore(a);
     const sez = this._sezione(a);
-    const i = GUIDA.articoli.indexOf(a);
-    const prec = GUIDA.articoli[i - 1], succ = GUIDA.articoli[i + 1];
+    const ordine = this.ordinati();
+    const i = ordine.indexOf(a);
+    const prec = ordine[i - 1], succ = ordine[i + 1];
     const pratico = (a.box || []).filter(b => b.tipo === "pratico");
     const altri = (a.box || []).filter(b => b.tipo !== "pratico");
 
@@ -202,6 +214,7 @@ const Guide = {
         `).join("")}
       </div>
 
+      ${a.frasi ? this._frasi(a) : ""}
       ${a.galleria && a.galleria.length ? this._galleria(a.galleria) : ""}
       ${altri.length ? `<div class="art-boxes">${altri.map(b => this._box(b)).join("")}</div>` : ""}
       ${a.quiz && a.quiz.length ? this._quiz(a) : ""}
@@ -231,6 +244,26 @@ const Guide = {
       <h4 data-leggi>${icon(cfg.icona)} ${cfg.titolo}</h4>
       ${voci}
     </aside>`;
+  },
+
+  // Frasi con pronuncia: si toccano per ascoltarle nella lingua giusta
+  _frasi(a) {
+    const LINGUE = { lb: "Lussemburghese", fr: "Francese" };
+    return `<section class="card art-frasi">
+      <h3>${icon("speaker")} Frasi utili</h3>
+      <p class="muted small">${Voce.supportata ? "Toccate una frase per ascoltarla." : "Su questo telefono la lettura ad alta voce non è disponibile: seguite la pronuncia scritta."}</p>
+      ${Object.keys(LINGUE).map(l => {
+        const lista = a.frasi.filter(f => f[0] === l);
+        if (!lista.length) return "";
+        return `<h4 class="frasi-lingua"><span class="lang-chip lang-${l}">${l.toUpperCase()}</span> ${LINGUE[l]}</h4>
+          <ul class="frasi">${lista.map(f => `<li>
+            <button class="frase" data-lingua="${f[0]}" data-testo="${esc(f[1])}" ${Voce.supportata ? "" : "disabled"}>
+              <span class="frase-testo"><b>${esc(f[1])}</b><span class="frase-pron">${esc(f[2])}</span></span>
+              <span class="frase-sign">${esc(f[3])}</span>
+              ${Voce.supportata ? `<span class="frase-play">${icon("speaker")}</span>` : ""}
+            </button></li>`).join("")}</ul>`;
+      }).join("")}
+    </section>`;
   },
 
   _galleria(chiavi) {
@@ -365,6 +398,13 @@ const Guide = {
 
     if (a.quiz) this._eventiQuiz(a);
 
+    // Frasi da ascoltare
+    $$("#guida .frase").forEach(b => b.addEventListener("click", () => {
+      $$("#guida .frase.suona").forEach(x => x.classList.remove("suona"));
+      b.classList.add("suona");
+      Voce.dici(b.dataset.testo, b.dataset.lingua, () => b.classList.remove("suona"));
+    }));
+
     // L'articolo è "letto" quando si arriva in fondo
     if (this._osservatore) this._osservatore.disconnect();
     const fine = $("#guida .art-fine");
@@ -471,6 +511,26 @@ const Voce = {
     this.indice = 0;
     $$(".leggendo").forEach(e => e.classList.remove("leggendo"));
     this._aggiornaUI();
+  },
+
+  // Pronuncia una frase breve in una lingua: "it", "fr" oppure "lb".
+  // Quasi nessun telefono ha una voce lussemburghese: in quel caso uso il tedesco.
+  dici(testo, lingua = "it", fine) {
+    if (!this.supportata) { toast("Lettura non disponibile su questo dispositivo"); return; }
+    this.ferma();
+    const giro = this._giro;
+    const voci = speechSynthesis.getVoices();
+    const trova = re => voci.find(v => re.test(v.lang) && v.localService) || voci.find(v => re.test(v.lang));
+    const tabella = { it: [/^it/i, "it-IT"], fr: [/^fr/i, "fr-FR"], lb: [/^de/i, "de-DE"] };
+    const [re, codice] = tabella[lingua] || tabella.it;
+    const v = (lingua === "lb" && trova(/^lb/i)) || trova(re);
+    const u = new SpeechSynthesisUtterance(testo.replace(/\s*\/\s*/g, ", "));
+    u.lang = v ? v.lang : codice;
+    if (v) u.voice = v;
+    u.rate = lingua === "it" ? 1 : .85;
+    u.onend = u.onerror = () => { if (fine && giro === this._giro) fine(); };
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
   },
 
   _aggiornaUI() {

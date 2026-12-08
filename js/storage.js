@@ -12,7 +12,8 @@ const Store = {
     meteo: "lux-meteo-v1",     // cache risposta Open-Meteo
     rotte: "lux-rotte-v2",     // cache percorsi OSRM
     letti: "lux-letti-v1",     // articoli della Guida già letti
-    quiz: "lux-quiz-v1"        // risposte ai mini quiz della Guida
+    quiz: "lux-quiz-v1",       // risposte ai mini quiz della Guida
+    sfida: "lux-sfida-v1"      // giocatori e partita della sfida di gruppo
   },
 
   // Legge un JSON; se localStorage non è disponibile restituisce il valore di riserva

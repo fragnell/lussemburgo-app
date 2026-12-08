@@ -176,3 +176,152 @@
   color: color-mix(in srgb, var(--day, var(--accent)) 75%, var(--text));
   border-color: color-mix(in srgb, var(--day, var(--accent)) 35%, transparent);
 }
+
+/* ---------- Disponibile offline ---------- */
+.guide-offline { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; }
+.guide-offline .ico { color: var(--ok); }
+
+/* ---------- Scorciatoie alle pagine speciali ---------- */
+.guide-speciali { display: grid; gap: 8px; margin: 12px 0 4px; }
+.gspec {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-decoration: none; color: var(--text);
+  background: color-mix(in srgb, var(--bx) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--bx) 25%, transparent);
+  border-radius: 14px; transition: transform .15s var(--ease);
+}
+.gspec:active { transform: scale(.98); }
+.gspec:focus-visible { outline: 2px solid var(--bx); outline-offset: 2px; }
+.gspec-ico {
+  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: 0 0 auto;
+  background: var(--bx); color: #fff;
+}
+.gspec-ico .ico { width: 22px; height: 22px; }
+.gspec-txt { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.25; }
+.gspec > .ico { color: var(--bx); }
+@media (min-width: 560px) {
+  .guide-speciali { grid-template-columns: repeat(3, 1fr); }
+  .gspec > .ico { display: none; }
+}
+
+/* ---------- Frasi da ascoltare ---------- */
+.art-frasi { margin: 18px 0; border-top: 4px solid #0e9bb8; }
+.art-frasi h3 { display: flex; align-items: center; gap: 8px; }
+.frasi-lingua { display: flex; align-items: center; gap: 8px; margin: 14px 0 6px; font-size: .95rem; }
+.lang-chip { font-size: .7rem; font-weight: 800; letter-spacing: .06em; padding: 3px 7px; border-radius: 6px; color: #fff; }
+.lang-lb { background: linear-gradient(180deg, #ed2939 0 33%, #9aa7b8 33% 66%, #00a1de 66%); text-shadow: 0 1px 1px rgba(0,0,0,.4); }
+.lang-fr { background: #2f4bb5; }
+.frasi { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.frase {
+  width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; text-align: left;
+  font: inherit; color: var(--text); background: var(--card-2); border: 1px solid var(--line);
+  border-radius: 12px; padding: 9px 12px; cursor: pointer; transition: border-color .2s var(--ease), background .2s var(--ease);
+}
+.frase[disabled] { cursor: default; }
+.frase-testo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.frase-pron { font-size: .85rem; color: #0e9bb8; font-style: italic; }
+.frase-sign { grid-column: 1; font-size: .86rem; color: var(--muted); }
+.frase-play { grid-column: 2; grid-row: 1 / span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, #0e9bb8 15%, transparent); color: #0e9bb8; }
+.frase.suona { border-color: #0e9bb8; background: color-mix(in srgb, #0e9bb8 10%, var(--card)); }
+.frase.suona .frase-play { background: #0e9bb8; color: #fff; animation: pulsa 1s ease-in-out infinite; }
+@keyframes pulsa { 50% { transform: scale(1.12); } }
+
+/* ---------- Pagine speciali ---------- */
+.spec .art-head { margin-bottom: 8px; }
+.spec-titolo { font-size: 1.12rem; margin: 22px 0 10px; }
+.spec-luce h3 { display: flex; align-items: center; gap: 8px; }
+.spec-luce p { margin: 0 0 8px; }
+.luce-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 12px; }
+.luce-grid div { display: flex; flex-direction: column; gap: 2px; padding: 10px; border-radius: 12px; background: color-mix(in srgb, var(--day) 10%, var(--card-2)); text-align: center; }
+.luce-grid b { font-size: 1.05rem; }
+.spec .gbox { margin-top: 14px; }
+.spec-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.spec-item {
+  display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: start;
+  padding: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+}
+.spec-thumb { display: block; aspect-ratio: 1; border-radius: 10px; overflow: hidden; line-height: 0; background: var(--card-2); }
+.spec-thumb img, .spec-thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spec-item h4 { margin: 0 0 4px; font-size: 1rem; line-height: 1.25; }
+.spec-item h4 a { color: var(--text); text-decoration: none; }
+.spec-item p { margin: 0 0 4px; font-size: .93rem; line-height: 1.45; }
+.spec-item .kicker { font-size: .68rem; }
+
+/* Missioni di Ludovica */
+.missioni h3 { display: flex; align-items: center; gap: 8px; }
+.missioni .day-progress { margin-left: auto; }
+.missioni .checklist { padding: 0; margin: 6px 0 0; }
+.missioni .checklist li { display: flex; align-items: center; gap: 8px; }
+.missioni .check-row { flex: 1; }
+.missione-quando {
+  display: inline-block; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+  color: #12a17a; margin-right: 4px;
+}
+.missione-link { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--muted); flex: 0 0 auto; }
+.missione-link:hover { background: var(--card-2); color: var(--accent); }
+.stelle { display: flex; flex-wrap: wrap; gap: 2px; margin: 4px 0 6px; }
+.stella .ico { width: 22px; height: 22px; color: var(--line); fill: transparent; transition: color .3s var(--ease), fill .3s var(--ease); }
+.stella.on .ico { color: #e8a317; fill: #ffd27a; }
+.stella.nuova .ico { animation: stella 0.7s var(--ease); }
+@keyframes stella { 0% { transform: scale(.4) rotate(-40deg); } 70% { transform: scale(1.4) rotate(10deg); } 100% { transform: none; } }
+.missioni-fine { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--ok-soft); color: var(--ok); animation: fadeUp .4s var(--ease); }
+.missioni-fine p { margin: 0; }
+
+/* ---------- Sfida di gruppo ---------- */
+.sfida .card h3 { display: flex; align-items: center; gap: 8px; }
+.giocatori { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 6px; }
+.giocatori li { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line); }
+.giocatore-nome { flex: 1; min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill-toggle { position: relative; display: inline-flex; cursor: pointer; }
+.pill-toggle input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.pill-toggle span {
+  font-size: .8rem; font-weight: 700; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line);
+  color: var(--muted); background: var(--card); transition: background .2s var(--ease), color .2s var(--ease);
+}
+.pill-toggle input:checked + span { background: #12a17a; border-color: #12a17a; color: #fff; }
+.pill-toggle input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sfida-aggiungi { display: flex; gap: 8px; margin: 6px 0 8px; }
+.sfida-aggiungi input {
+  flex: 1; min-width: 0; font: inherit; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--card-2); color: var(--text); min-height: 42px;
+}
+.seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line); margin: 4px 0 8px; }
+.seg-btn {
+  font: inherit; font-weight: 800; min-width: 52px; min-height: 40px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.seg-btn.on { background: var(--day); color: #fff; }
+.seg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sfida-via { width: 100%; min-height: 50px; font-size: 1rem; margin: 6px 0 16px; background: var(--day); border-color: var(--day); color: #fff; }
+
+.punteggi { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+.punteggio {
+  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; padding: 6px 10px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line); font-size: .85rem;
+}
+.punteggio b { min-width: 1.4em; text-align: center; padding: 1px 6px; border-radius: 999px; background: var(--card-2); }
+.punteggio.on { border-color: var(--day); background: color-mix(in srgb, var(--day) 12%, var(--card)); font-weight: 700; }
+.punteggio.on b { background: var(--day); color: #fff; }
+.turno { border-top: 4px solid var(--day); }
+.turno-chi { font-size: 1.5rem; margin: 2px 0 10px; letter-spacing: -.01em; }
+.turno-d { font-size: 1.12rem; font-weight: 600; line-height: 1.4; margin: 0 0 10px; }
+.turno-r { margin-top: 12px; }
+.turno-r .quiz-btn { font-size: 1rem; min-height: 50px; }
+.turno-esito { margin-top: 14px; padding: 12px; border-radius: 12px; background: color-mix(in srgb, var(--red) 9%, var(--card)); animation: fadeUp .3s var(--ease); }
+.turno-esito.giusto { background: var(--ok-soft); }
+.turno-esito p { margin: 0 0 8px; }
+.turno-esito .btn { width: 100%; margin-top: 4px; }
+.sfida-stop { margin: 14px 0; }
+
+.classifica { text-align: center; border-top: 4px solid var(--day); }
+.coppa { width: 74px; height: 74px; margin: 6px auto 8px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #f7c948, #d9a21b); color: #fff; animation: coppa .8s var(--ease); }
+.coppa .ico { width: 40px; height: 40px; }
+@keyframes coppa { 0% { transform: scale(.3) rotate(-30deg); opacity: 0; } 70% { transform: scale(1.15) rotate(6deg); opacity: 1; } 100% { transform: none; } }
+.classifica h2 { margin: 0 0 12px; }
+.podio { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; text-align: left; }
+.podio li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line); }
+.podio-pos { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--line); flex: 0 0 auto; }
+.podio-nome { flex: 1; font-weight: 700; }
+.podio .pos-1 { background: color-mix(in srgb, #f7c948 18%, var(--card)); border-color: #e0b12f; }
+.podio .pos-1 .podio-pos { background: #e0b12f; color: #fff; }
+.podio .pos-2 .podio-pos { background: #a9b4c2; color: #fff; }
+.podio .pos-3 .podio-pos { background: #c98a4b; color: #fff; }
+.classifica-azioni { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
