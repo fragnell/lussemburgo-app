@@ -21,8 +21,8 @@ const GLUTINE = {
   aggiornato: "8 dicembre 2026",
 
   frase: {
-    fr: "Je suis atteinte de la maladie cœliaque. Je dois suivre un régime strict sans gluten. Même de petites quantités de gluten peuvent me rendre malade. Pouvez-vous garantir une préparation sans contamination croisée, avec des ustensiles, des surfaces de travail et une friteuse séparés ?",
-    it: "Sono celiaca. Devo seguire una dieta rigorosamente senza glutine. Anche piccole quantità di glutine possono farmi stare male. Potete garantire una preparazione senza contaminazione, con utensili, piani di lavoro e friggitrice separati?"
+    fr: "Bonjour ! Je suis cœliaque et je ne peux pas manger de gluten. Avez-vous des plats sans gluten ? Lesquels me conseillez-vous sur la carte ? Merci beaucoup !",
+    it: "Buongiorno! Sono celiaca e non posso mangiare glutine. Avete piatti senza glutine? Quali mi consigliate nel menu? Grazie mille!"
   },
 
   categorie: {
@@ -314,7 +314,7 @@ const GLUTINE = {
       alig: "Non verificato.",
       recensioni: [{ quando: "fine 2025", fonte: "Find Me Gluten Free", testo: "Una sola recensione di una persona celiaca, positiva." }],
       perche: [],
-      daConfermare: ["Una sola recensione: chiedete alla prenotazione se possono preparare un piatto senza glutine senza contaminazione.", "La domenica apre solo a pranzo e solo due domeniche al mese (sito ufficiale)."],
+      daConfermare: ["Una sola recensione: chiedete alla prenotazione quali piatti senza glutine possono preparare.", "La domenica apre solo a pranzo e solo due domeniche al mese (sito ufficiale)."],
       fonti: [
         { nome: "Find Me Gluten Free", url: "https://www.findmeglutenfree.com/lu/luxembourg" },
         { nome: "Sito Airfield (orari di Fields)", url: "https://www.airfield.lu" }
@@ -377,7 +377,7 @@ const GLUTINE = {
       nota: "Nel Grund il giovedì pomeriggio non ci sono locali verificati aperti: Taqueria Casita apre solo alle 18:00. Risalendo verso Hamilius per il tram delle 18:15 trovate The Waffle Atelier, aperto fino alle 18:00.",
       locali: [{ id: "waffle", da: "fermata Hamilius", min: 1, m: 81, sullaStrada: true }] },
     "0-9": { fascia: ["19:00", "22:00"], momento: "cena",
-      nota: "Per la cena all'Airfield Living non abbiamo trovato informazioni affidabili sulla celiachia. Il ristorante Fields, nello stesso complesso, ha una sola recensione positiva di una persona celiaca (fine 2025). Quando prenotate chiedete se possono preparare un piatto senza glutine senza contaminazione: la frase in francese è qui sotto.",
+      nota: "Per la cena all'Airfield Living non abbiamo trovato informazioni affidabili sulla celiachia. Il ristorante Fields, nello stesso complesso, ha una sola recensione positiva di una persona celiaca (fine 2025). Quando prenotate chiedete quali piatti senza glutine possono preparare: la frase in francese è qui sotto.",
       locali: [] },
     "1-0": { fascia: ["08:30", "12:00"], momento: "colazione o spuntino",
       locali: [

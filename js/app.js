@@ -106,6 +106,40 @@ const App = {
       `<button class="tab" role="tab" id="tab-${s.id}" data-tab="${s.id}" aria-controls="${s.id}" aria-selected="false">
         ${icon(s.icona)}<span>${s.nome}</span></button>`).join("");
     $$("#tabs .tab").forEach(b => b.addEventListener("click", () => this.vai(b.dataset.tab)));
+    this._scorrimentoSchede();
+  },
+
+  // Sul telefono la barra non ci sta tutta: sfumatura e freccia sul lato dove ci sono
+  // altre schede (toccandola scorre) e, ai primi avvii, un piccolo "assaggio" di scorrimento
+  _scorrimentoSchede() {
+    const wrap = $("#tabs-wrap"), bar = $("#tabs");
+    $(".tabs-sx", wrap).innerHTML = icon("back");
+    $(".tabs-dx", wrap).innerHTML = icon("next");
+    const aggiorna = () => {
+      const max = bar.scrollWidth - bar.clientWidth;
+      wrap.classList.toggle("ha-sx", bar.scrollLeft > 4);
+      wrap.classList.toggle("ha-dx", bar.scrollLeft < max - 4);
+    };
+    bar.addEventListener("scroll", aggiorna, { passive: true });
+    window.addEventListener("resize", aggiorna);
+    $$(".tabs-freccia", wrap).forEach(b => b.addEventListener("click", () =>
+      bar.scrollBy({ left: Number(b.dataset.scorri) * bar.clientWidth * 0.6, behavior: "smooth" })));
+    aggiorna();
+
+    // Assaggio: per i primi 3 avvii la barra scorre un po' e torna indietro
+    const volte = Store.load(Store.KEYS.schede, 0);
+    if (volte >= 3) return;
+    let tentativi = 0;
+    const assaggio = () => {
+      if (bar.scrollWidth - bar.clientWidth < 20) return; // tutto visibile: niente da mostrare
+      // aspetto che sia chiusa l'eventuale scheda a comparsa (es. "Chi sei?")
+      if (document.documentElement.classList.contains("gf-aperta") && tentativi++ < 30) { setTimeout(assaggio, 1000); return; }
+      Store.save(Store.KEYS.schede, volte + 1);
+      const da = bar.scrollLeft;
+      bar.scrollTo({ left: da + 110, behavior: "smooth" });
+      setTimeout(() => bar.scrollTo({ left: da, behavior: "smooth" }), 750);
+    };
+    setTimeout(assaggio, 1500);
   },
 
   // Mostra una scheda. aggiornaHash = false quando la chiamata arriva già dall'hash.

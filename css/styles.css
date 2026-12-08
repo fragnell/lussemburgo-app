@@ -107,15 +107,32 @@ p { margin: 4px 0; }
 }
 
 /* ---------- Barra delle schede ---------- */
-.tabs {
+.tabs-wrap {
   position: sticky; top: 0; z-index: 1000;
-  display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
-  padding: 8px 10px;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   -webkit-backdrop-filter: saturate(160%) blur(12px);
   backdrop-filter: saturate(160%) blur(12px);
   border-bottom: 1px solid var(--line);
 }
+.tabs {
+  display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  padding: 8px 10px; scroll-padding-inline: 44px;
+}
+/* Frecce con sfumatura: compaiono solo sul lato dove ci sono altre schede */
+.tabs-freccia {
+  position: absolute; top: 0; bottom: 0; width: 46px; border: 0; padding: 0;
+  display: flex; align-items: center; color: var(--accent); cursor: pointer;
+  opacity: 0; pointer-events: none; transition: opacity .2s var(--ease);
+}
+.tabs-freccia .ico {
+  width: 26px; height: 26px; padding: 4px; border-radius: 50%; stroke-width: 2.6;
+  background: var(--card); box-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+}
+.tabs-sx { left: 0; justify-content: flex-start; padding-left: 4px; background: linear-gradient(to right, var(--bg) 35%, transparent); }
+.tabs-dx { right: 0; justify-content: flex-end; padding-right: 4px; background: linear-gradient(to left, var(--bg) 35%, transparent); }
+.tabs-wrap.ha-sx .tabs-sx, .tabs-wrap.ha-dx .tabs-dx { opacity: 1; pointer-events: auto; }
+.tabs-wrap.ha-dx .tabs-dx .ico { animation: frecciaSpinge 1.6s var(--ease) 3; }
+@keyframes frecciaSpinge { 50% { transform: translateX(3px); } }
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
   flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px;

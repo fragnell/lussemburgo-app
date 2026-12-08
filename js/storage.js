@@ -16,7 +16,8 @@ const Store = {
     sfida: "lux-sfida-v1",     // giocatori e partita della sfida di gruppo
     profilo: "lux-profilo-v1", // chi usa questo telefono (Persone)
     profiloSaltato: "lux-profilo-salta-v1", // "scelgo dopo" al primo avvio
-    missioni: "lux-missioni-v1" // missioni personali completate
+    missioni: "lux-missioni-v1", // missioni personali completate
+    schede: "lux-schede-v1"    // quante volte la barra delle schede ha mostrato che scorre
   },
 
   // Legge un JSON; se localStorage non è disponibile restituisce il valore di riserva

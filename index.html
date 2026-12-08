@@ -27,7 +27,11 @@
   </header>
 
   <!-- Barra delle schede: generata da js/app.js -->
-  <nav class="tabs" id="tabs" role="tablist" aria-label="Sezioni"></nav>
+  <div class="tabs-wrap" id="tabs-wrap">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Sezioni"></nav>
+    <button class="tabs-freccia tabs-sx" type="button" data-scorri="-1" aria-label="Altre schede a sinistra" tabindex="-1"></button>
+    <button class="tabs-freccia tabs-dx" type="button" data-scorri="1" aria-label="Altre schede a destra" tabindex="-1"></button>
+  </div>
 
   <main>
     <section id="itinerario" class="panel" role="tabpanel"></section>
