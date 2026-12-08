@@ -5,17 +5,17 @@
 // ============================================================
 
 const Places = {
-  pasto: null,       // "colazione" | "pranzo" | "cena" (all'avvio: in base all'ora)
+  pasto: null,       // "colazione" | "pranzo" | "sfizi" | "cena" (all'avvio: in base all'ora)
   fascia: "tutte",   // "tutte" | 1 | 2 | 3
   soloSG: false,     // solo locali della scheda Senza glutine
 
   render() {
     if (!this.pasto) {
       const h = new Date().getHours();
-      this.pasto = h < 11 ? "colazione" : h < 16 ? "pranzo" : "cena";
+      this.pasto = h < 11 ? "colazione" : h < 15 ? "pranzo" : h < 18 ? "sfizi" : "cena";
     }
     $("#luoghi").innerHTML = `<div class="section-head"><h2>Dove mangiare</h2></div>
-      <p class="notice">${icon("food")} I locali migliori per i giorni del viaggio, ordinati per valutazione su Google Maps. Esclusi i ristoranti stellati e quelli oltre 60 € a persona. La sera prenotate per ${ROUTE_DATA.persone} persone.</p>
+      <p class="notice">${icon("food")} I locali migliori per i giorni del viaggio, ordinati per valutazione su Google Maps. La sera prenotate per ${ROUTE_DATA.persone} persone.</p>
       <div class="seg mg-pasti" role="group" aria-label="Pasto">
         ${MANGIARE.pasti.map(p => `<button class="seg-btn${p.id === this.pasto ? " on" : ""}" data-mg-pasto="${p.id}" aria-pressed="${p.id === this.pasto}">${esc(p.nome)}</button>`).join("")}
       </div>
@@ -77,7 +77,7 @@ const Places = {
       (!this.soloSG || r.gf));
     if (!scelti.length) return `<p class="muted mg-vuoto">Nessun locale con questi filtri: prova un'altra fascia di prezzo.</p>`;
     return MANGIARE.zone.map(z => {
-      const qui = scelti.filter(r => r.zona === z.id).sort((a, b) => b.voto - a.voto || b.recensioni - a.recensioni);
+      const qui = scelti.filter(r => r.zona === z.id).sort((a, b) => (b.voto ?? 9) - (a.voto ?? 9) || (b.recensioni || 0) - (a.recensioni || 0));
       if (!qui.length) return "";
       return `<h3 class="mg-zona">${icon("pin")} ${esc(z.nome)}</h3>${qui.map(r => this._ristorante(r)).join("")}`;
     }).join("");
@@ -87,7 +87,7 @@ const Places = {
     const f = MANGIARE.fasce[r.fascia];
     const prezzo = f
       ? `<span class="badge mg-fascia" title="${esc(f.nome)}">${f.simbolo} · ${esc(r.prezzo)} a persona</span>`
-      : `<span class="badge">Prezzo non indicato su Google</span>`;
+      : `<span class="badge">${esc(r.prezzoNota || "Prezzo non indicato su Google")}</span>`;
     const sg = r.gf
       ? `<button class="badge gf-badge ${GLUTINE.categorie[r.cat].classe} mg-sg" data-gf-dettagli="${r.gf}" title="Apri la scheda senza glutine">Senza glutine · ${esc(GLUTINE.categorie[r.cat].breve)}</button>`
       : "";
@@ -97,15 +97,16 @@ const Places = {
     return `<article class="card place mg">
       <div class="place-head">
         <div><div class="mg-badge">${prezzo}${sg}</div><h3>${esc(r.nome)}</h3></div>
-        <span class="rating" title="Valutazione ${r.voto}/5 su ${r.recensioni} recensioni">★ ${String(r.voto).replace(".", ",")}<small class="mg-rec">${String(r.recensioni).replace(/\B(?=(\d{3})+$)/g, ".")} recensioni</small></span>
+        ${r.voto ? `<span class="rating" title="Valutazione ${r.voto}/5 su ${r.recensioni} recensioni">★ ${r.voto.toFixed(1).replace(".", ",")}<small class="mg-rec">${String(r.recensioni).replace(/\B(?=(\d{3})+$)/g, ".")} recensioni</small></span>` : ""}
       </div>
       <p class="muted small">${esc(r.tipo)} · ${esc(r.ind)}</p>
       <p class="small">${esc(r.testo)}</p>
+      ${r.avviso ? `<p class="mg-avviso">${icon("alert")} ${esc(r.avviso)}</p>` : ""}
       ${r.tappa ? `<p class="mg-tappa">${icon("calendar")} Nel vostro itinerario: ${esc(r.tappa)}</p>` : ""}
       ${giorni.length ? `<dl class="facts mg-orari"><dt>${icon("clock")}<span class="sr">Orari</span></dt><dd>${giorni.map(([d, n]) => `<span><b>${n}</b> ${esc(r.orari[d])}</span>`).join("")}</dd></dl>` : ""}
       <div class="stop-actions">
         ${extLink(strada, `${icon("locate")} Indicazioni`, "btn btn-small")}
-        ${r.tel ? `<a class="btn btn-small btn-ghost" href="tel:${esc(r.tel.replace(/\s/g, ""))}" title="${azione} ${esc(r.tel)}">${icon("phone")} ${azione}</a>` : ""}
+        ${r.tel && this.pasto !== "sfizi" ? `<a class="btn btn-small btn-ghost" href="tel:${esc(r.tel.replace(/\s/g, ""))}" title="${azione} ${esc(r.tel)}">${icon("phone")} ${azione}</a>` : ""}
         ${r.prenota ? extLink(r.prenota, `${icon("calendar")} Online`, "btn btn-small btn-ghost") : ""}
         ${extLink(mapsLink(r.cerca), `${icon("pin")} Maps`, "btn btn-small btn-ghost")}
       </div>

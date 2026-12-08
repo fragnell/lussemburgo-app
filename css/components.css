@@ -448,7 +448,7 @@ html.gf-aperta, html.gf-aperta body { overflow: hidden; }
 
 /* Dove mangiare: pasto, fascia di prezzo, schede dei locali */
 .mg-pasti { display: flex; width: 100%; --day: var(--accent); }
-.mg-pasti .seg-btn { flex: 1; }
+.mg-pasti .seg-btn { flex: 1; min-width: 0; padding: 0 4px; font-size: .92rem; }
 .mg-limite { font-weight: 500; opacity: .8; font-size: .8rem; }
 .mg-filtri { flex-wrap: wrap; overflow: visible; }
 .mg-filtri .chip::before { display: none; }
@@ -464,3 +464,5 @@ html.gf-aperta, html.gf-aperta body { overflow: hidden; }
 .mg-orari dd { display: flex; flex-wrap: wrap; gap: 2px 12px; }
 .mg-orari b { font-weight: 700; margin-right: 2px; }
 .mg-vuoto { padding: 12px 0; }
+.mg-avviso { font-size: .82rem; color: var(--warn); margin: 6px 0; }
+.mg-avviso .ico { vertical-align: -2px; }
