@@ -65,8 +65,9 @@ const ROUTE_DATA = {
   // (stesso indice di TRIP.itinerario[g].voci), il punto della tappa e i tratti
   // per arrivarci. Modi: "piedi", "tram", "treno", "bus".
   // Ogni tratto va dalla posizione precedente al punto "verso" (se manca, al punto della voce).
-  // "minuti" (facoltativo) = durata presa dall'itinerario o da Google Maps (bus 29: 16 min, T1 Gare→Hamilius: 5 min).
-  // Bus 29 Lou Hemmer → Gare Centrale verificato su Google Maps il 6/12/2026.
+  // "minuti" (facoltativo) = durata presa dall'itinerario, da Mobiliteit o da Google Maps.
+  // Verificati su Mobiliteit l'8/12/2026: bus 29 Lou Hemmer → Gare Centrale 20 min, T1 Gare → Hamilius 5 min;
+  // sabato bus 223 fino a Gare Rocade (accanto alla stazione) 14 min, IC 5331 fino a Ettelbruck 27 min, bus 181 fino a Vianden 25 min.
   // "google" = distanza e tempo presi da Google Maps quando OpenStreetMap non ha il passaggio
   // pedonale (hotel → fermata: Google 74 m, OSRM 238–390 m): si disegna un tratto diretto.
   // punto: null = tappa in Italia (partenza): niente mappa né meteo, solo un'icona del mezzo.
@@ -84,13 +85,13 @@ const ROUTE_DATA = {
       { punto: "airfield", tratti: [{ modo: "piedi" }] }
     ]},
     { partenza: "hotel", voci: [
-      { punto: "bock", tratti: [{ modo: "piedi", verso: "louHemmer", google: { metri: 74, minuti: 1 } }, { modo: "bus", verso: "gareCentrale", minuti: 16 }, { modo: "tram", verso: "hamilius", minuti: 5 }, { modo: "piedi" }] },
+      { punto: "bock", tratti: [{ modo: "piedi", verso: "louHemmer", google: { metri: 74, minuti: 1 } }, { modo: "bus", verso: "gareCentrale", minuti: 20 }, { modo: "tram", verso: "hamilius", minuti: 5 }, { modo: "piedi" }] },
       { punto: "mousel", tratti: [{ modo: "piedi" }] },
       { punto: "corniche", tratti: [{ modo: "piedi" }] },
       { punto: "placeGuillaume", tratti: [{ modo: "piedi" }] }
     ]},
     { partenza: "hotel", voci: [
-      { punto: "viandenBus", tratti: [{ modo: "piedi", verso: "louHemmer", google: { metri: 74, minuti: 1 } }, { modo: "bus", verso: "gareCentrale", minuti: 16 }, { modo: "treno", verso: "ettelbruck" }, { modo: "bus" }] },
+      { punto: "viandenBus", tratti: [{ modo: "piedi", verso: "louHemmer", google: { metri: 74, minuti: 1 } }, { modo: "bus", verso: "gareCentrale", minuti: 14 }, { modo: "treno", verso: "ettelbruck", minuti: 27 }, { modo: "bus", minuti: 25 }] },
       { punto: "castelloVianden", tratti: [{ modo: "piedi" }] },
       { punto: "marianne", tratti: [{ modo: "piedi" }] },
       { punto: "auberge", tratti: [{ modo: "piedi" }] }

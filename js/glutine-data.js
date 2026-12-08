@@ -108,7 +108,7 @@ const GLUTINE = {
         { quando: "agosto – settembre 2026", fonte: "Find Me Gluten Free", testo: "Recensioni di persone celiache senza sintomi (39 recensioni in totale)." },
         { quando: "recensione più vecchia", fonte: "Find Me Gluten Free", testo: "Il latte d'avena usato non era senza glutine." }
       ],
-      perche: ["Interamente senza glutine e proprio sulla strada per Vianden: il bus 180 ferma a DIEKIRCH, Altersheem, a 6 minuti a piedi.", "A Vianden non abbiamo trovato locali verificati: è l'occasione per mangiare tranquilli o prendere qualcosa per la giornata."],
+      perche: ["Interamente senza glutine e proprio sulla strada per Vianden: il bus 181 ferma a DIEKIRCH, Altersheem (alle 10:02 con la coincidenza delle 8:48), a 6 minuti a piedi.", "A Vianden non abbiamo trovato locali verificati: è l'occasione per mangiare tranquilli o prendere qualcosa per la giornata."],
       daConfermare: ["Chiedete se le bevande vegetali (latte d'avena) sono senza glutine.", "Se scendete a Diekirch, controllate l'orario del bus successivo per Vianden.", "Il numero di telefono è quello di Google Maps; Find Me Gluten Free ne riporta un altro."],
       fonti: [
         { nome: "Find Me Gluten Free", url: "https://www.findmeglutenfree.com/lu/diekirch" },
@@ -122,7 +122,7 @@ const GLUTINE = {
       nome: "Girotondo", cat: "B", cucina: "Italiana: pizza e pasta",
       indirizzo: "16 Rue des Bains, Ville-Haute, Lussemburgo", pos: [49.6133049, 6.1275552],
       tel: "+352 28 86 22", sito: "https://www.girotondo.lu",
-      orari: { 0: [["11:00", "16:30"], ["18:30", "23:00"]], 1: [["11:30", "14:30"], ["18:30", "22:30"]], 2: [["11:30", "14:30"], ["18:30", "23:00"]], 3: [["11:30", "14:30"], ["18:30", "23:00"]], 4: [["11:30", "14:30"], ["18:30", "23:00"]], 5: [["11:30", "14:30"], ["18:30", "23:00"]], 6: [["11:30", "14:30"], ["18:30", "23:00"]] },
+      orari: { 0: [["11:00", "16:30"], ["18:30", "23:00"]], 1: [["12:00", "14:30"], ["18:30", "22:30"]], 2: [["12:00", "14:30"], ["18:30", "23:00"]], 3: [["12:00", "14:30"], ["18:30", "23:00"]], 4: [["12:00", "14:30"], ["18:30", "23:00"]], 5: [["12:00", "14:30"], ["18:30", "23:00"]], 6: [["12:00", "14:30"], ["18:30", "23:00"]] },
       descrizione: "Ristorante italiano in città alta, tra i più citati dalle persone celiache in Lussemburgo.",
       piatti: ["Pizza senza glutine", "Pasta senza glutine", "Tiramisù e torta caprese senza glutine"],
       contaminazione: "Secondo le segnalazioni su Find Me Gluten Free hanno un forno separato per la pizza senza glutine (18 segnalazioni), pentola e acqua separate per la pasta (6), uno spazio dedicato in cucina (10) e personale preparato (17).",
@@ -306,17 +306,20 @@ const GLUTINE = {
     fields: {
       nome: "Fields (Airfield Living)", cat: "C", cucina: "Menu degustazione vegetale",
       indirizzo: "6 Rue de Trèves, Findel", pos: [49.62812, 6.20329],
-      tel: "", sito: "",
-      orari: null,
+      tel: "+352 288 395-1", sito: "https://www.airfield.lu",
+      orari: { 0: [], 1: [], 2: [], 3: [["12:00", "13:30"], ["19:00", "22:00"]], 4: [["12:00", "13:30"], ["19:00", "22:00"]], 5: [["12:00", "13:30"], ["19:00", "22:00"]], 6: [["12:00", "13:30"], ["19:00", "22:00"]] },
       descrizione: "Ristorante gastronomico nel complesso Airfield Living, dove avete la cena di giovedì.",
       piatti: ["Una recensione riporta un menu senza glutine e senza lattosio"],
       contaminazione: "Nessuna informazione sulle procedure.",
       alig: "Non verificato.",
       recensioni: [{ quando: "fine 2025", fonte: "Find Me Gluten Free", testo: "Una sola recensione di una persona celiaca, positiva." }],
       perche: [],
-      daConfermare: ["Una sola recensione: chiedete alla prenotazione se possono preparare un piatto senza glutine senza contaminazione.", "Orari non verificati."],
-      fonti: [{ nome: "Find Me Gluten Free", url: "https://www.findmeglutenfree.com/lu/luxembourg" }],
-      cerca: "Airfield Living 6 Rue de Trèves Findel Luxembourg"
+      daConfermare: ["Una sola recensione: chiedete alla prenotazione se possono preparare un piatto senza glutine senza contaminazione.", "La domenica apre solo a pranzo e solo due domeniche al mese (sito ufficiale)."],
+      fonti: [
+        { nome: "Find Me Gluten Free", url: "https://www.findmeglutenfree.com/lu/luxembourg" },
+        { nome: "Sito Airfield (orari di Fields)", url: "https://www.airfield.lu" }
+      ],
+      cerca: "Fields Restaurant 6 Rue de Trèves Findel Luxembourg"
     },
     hotstone: {
       nome: "Hot Stone Chalet", cat: "C", cucina: "Carne alla pietra, cozze",
@@ -395,7 +398,7 @@ const GLUTINE = {
       ] },
     "2-0": { fascia: ["08:00", "11:30"], momento: "colazione o qualcosa per la giornata",
       locali: [
-        { id: "cafe12", da: "fermata DIEKIRCH, Altersheem (bus 180)", min: 6, m: 350, sullaStrada: true },
+        { id: "cafe12", da: "fermata DIEKIRCH, Altersheem (bus 181)", min: 6, m: 350, sullaStrada: true },
         { id: "akor", da: "Gare Centrale", min: 8, m: 550 }
       ] },
     "2-2": { fascia: ["12:00", "15:00"], momento: "pranzo",

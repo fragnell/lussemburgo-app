@@ -85,7 +85,7 @@ GUIDA.articoli.push(
       ]}
     ],
     box: [
-      { tipo: "pratico", voci: ["Ingresso gratuito. Orari indicativi: lunedì–sabato 8:00–18:00, domenica 8:00–19:00 (dati estivi 2026). Durante le messe si visita in silenzio."] },
+      { tipo: "pratico", voci: ["Ingresso gratuito. Orari indicativi: lunedì–sabato 8:00–18:00, domenica 8:00–19:00 (Google Maps, 8 dicembre 2026). Durante le messe si visita in silenzio."] },
       { tipo: "nonPerdere", voci: ["La statua della Consolatrice degli Afflitti", "Le vetrate colorate, meglio con un po' di sole", "La tomba di Giovanni il Cieco nella cripta", "I leoni di bronzo davanti alla cripta dei granduchi"] },
       { tipo: "curiosita", voci: ["Giovanni il Cieco è famoso anche a Praga: era il padre dell'imperatore Carlo IV, quello del Ponte Carlo."] },
       { tipo: "ludovica", voci: ["Due leoni di bronzo fanno la guardia ai granduchi addormentati: sono buoni, ma molto seri. Riesci a trovarli?"] },
@@ -179,7 +179,7 @@ GUIDA.articoli.push(
         "Dal 2015 Melusina è tornata: una statua moderna, stampata in 3D dall'artista **Serge Ecker**, sta in Rue Plaetis, sulla riva dell'Alzette proprio di fronte alla chiesa di San Giovanni, ma dall'altra parte del fiume: dall'abbazia di Neumünster, passando per il ponte, sono circa cinque minuti a piedi."
       ]},
       { h: "Un giro ad anello", p: [
-        "Un'idea per giovedì pomeriggio: scendete con l'ascensore del Plateau du Saint-Esprit e camminate fino a **Neumünster**; da lì, attraversato il fiume, in cinque minuti siete alla statua di Melusina. Per tornare su, Google Maps indica la salita per **Rue Sosthène Weis** e Rue Wiltheim fino alla Grand-Rue: circa un chilometro e 16 minuti fino a Hamilius, con una sessantina di metri di dislivello. Chi è stanco può tornare all'ascensore e risalire con quello, che funziona fino a mezzanotte.",
+        "Un'idea per giovedì pomeriggio: scendete con l'ascensore del Plateau du Saint-Esprit e camminate fino a **Neumünster**; da lì, attraversato il fiume, in cinque minuti siete alla statua di Melusina. Per tornare su, Google Maps indica la salita per **Rue Sosthène Weis** e Rue Wiltheim fino alla Grand-Rue: circa un chilometro e 16 minuti fino a Hamilius, con una sessantina di metri di dislivello. Chi è stanco può tornare all'ascensore e risalire con quello, che funziona fino alle 2 di notte (fino alle 4 il venerdì e il sabato).",
         "Con calma e qualche sosta è un'ora abbondante, tra salite e scalinate: perfetto prima del tram delle 18:15 da Hamilius.",
         "Quando fa buio il Grund si accende: le finestre dei locali, i lampioni sul fiume e, in alto, le mura illuminate. Se avete bisogno di scaldarvi, il caffè di Neumünster e i locali lungo il fiume sono a portata di mano."
       ]}

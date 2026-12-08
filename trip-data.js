@@ -25,19 +25,19 @@ const TRIP = {
         { ora: "6:00", titolo: "Aeroporto di Napoli Capodichino", nota: "Solo bagaglio sotto il sedile: niente consegna bagagli, si va dritti ai controlli di sicurezza. Checklist dello zaino nella scheda Guida", cerca: "Aeroporto di Napoli Capodichino" },
         { ora: "7:00", titolo: "Volo Napoli → Lussemburgo", nota: "Arrivo previsto a Findel verso le 9:10", cerca: "" },
         { ora: "circa 9:30", titolo: "Dall'aeroporto all'ibis budget", nota: "Solo bagaglio a mano: niente ritiro bagagli. A piedi dal terminal circa 10 minuti. Lasciate le borse alla reception (circa 10 minuti), poi check-in dalle 15:00. Giovedì è prevista pioggia: portate l'ombrello", cerca: "ibis budget Luxembourg Aéroport" },
-        { ora: "10:30", titolo: "Tram T1 dall'aeroporto a Hamilius (centro)", nota: "La fermata è davanti al terminal. Salite sul tram in direzione 'Gasperich, Stadion' e scendete a Hamilius dopo circa 25 minuti. Passa ogni 8–10 minuti, gratuito. Alternativa verificata su Google Maps: dalla fermata Senningerberg, Lou Hemmer (Quai 2, a 74 m dall'hotel) bus 29 direzione 'Hesperange, Cité Um Schlass' fino a Gare Centrale (16 minuti), poi tram T1 direzione 'Luxexpo' fino a Hamilius (3 fermate, 5 minuti): circa 30 minuti in tutto", cerca: "Hamilius Luxembourg" },
-        { ora: "11:00", titolo: "Centro: Place Guillaume II, Grand-Rue e Cattedrale Notre-Dame", nota: "La cattedrale è aperta dalle 8:00 alle 18:00 (orari estivi 2026)", cerca: "Cathedrale Notre-Dame Luxembourg" },
+        { ora: "10:30", titolo: "Tram T1 dall'aeroporto a Hamilius (centro)", nota: "La fermata è davanti al terminal. Salite sul tram in direzione 'Gasperich, Stadion' e scendete a Hamilius dopo circa 25 minuti. Passa ogni 8–10 minuti, gratuito. Alternativa verificata su Google Maps: dalla fermata Senningerberg, Lou Hemmer (Quai 2, a 74 m dall'hotel) bus 29 direzione 'Hesperange, Cité Um Schlass' fino a Gare Centrale (20 minuti, Mobiliteit), poi tram T1 direzione 'Luxexpo' fino a Hamilius (3 fermate, 5 minuti): circa 35 minuti in tutto", cerca: "Hamilius Luxembourg" },
+        { ora: "11:00", titolo: "Centro: Place Guillaume II, Grand-Rue e Cattedrale Notre-Dame", nota: "La cattedrale è aperta dalle 8:00 alle 18:00", cerca: "Cathedrale Notre-Dame Luxembourg" },
         { ora: "12:30", titolo: "Pranzo: Bistrot Presse", nota: "Tradizionale lussemburghese, aperto tutti i giorni 10:00–23:30. Prenotate se possibile", cerca: "Bistrot Presse 24 Rue du Marché-aux-Herbes Luxembourg" },
         { ora: "pomeriggio", titolo: "Passeggiata nel Grund", nota: "Dal centro si scende al Grund a piedi o con l'ascensore pubblico. Quartiere basso lungo l'Alzette", cerca: "Grund Luxembourg City" },
         { ora: "18:15", titolo: "Tram di rientro dal centro all'hotel", nota: "Da Hamilius, tram in direzione 'Findel - Luxembourg Airport' (circa 25 minuti, passa ogni 8–10 minuti). Scendete al terminal e a piedi fino all'hotel (circa 10 minuti). Check-in dalle 15:00, bagagli dalla reception. Alternativa: T1 fino a Gare Centrale e poi bus 29 fino a Senningerberg, Lou Hemmer, davanti all'hotel (circa 30–35 minuti)", cerca: "ibis budget Luxembourg Aéroport" },
-        { ora: "19:30", titolo: "Cena all'Airfield Living", nota: "Arrivate al ristorante verso le 19:00 (circa 10 minuti dall'hotel). Prenotate per 5 persone", cerca: "Airfield Living 6 Rue de Trèves Findel Luxembourg" }
+        { ora: "19:30", titolo: "Cena all'Airfield Living", nota: "Arrivate al ristorante verso le 19:00 (circa 13 minuti a piedi dall'hotel, 1 km). Prenotate per 5 persone", cerca: "Airfield Living 6 Rue de Trèves Findel Luxembourg" }
       ]
     },
     {
       giorno: "Venerdì 11 dic",
       titolo: "Città alta e fortificazioni",
       voci: [
-        { ora: "mattina", titolo: "Casematte del Bock", nota: "Gallerie scavate nella roccia, in Montée de Clausen. Orari e prezzi nella scheda Attrazioni. Dall'hotel: bus 29 dalla fermata Senningerberg, Lou Hemmer (Quai 2, a 74 m) direzione 'Hesperange, Cité Um Schlass' fino a Gare Centrale (16 minuti), poi tram T1 direzione 'Luxexpo' fino a Hamilius (3 fermate, 5 minuti) e a piedi al Bock", cerca: "Bock Casemates Luxembourg" },
+        { ora: "mattina", titolo: "Casematte del Bock", nota: "Gallerie scavate nella roccia, in Montée de Clausen. Orari e prezzi nella scheda Attrazioni. Dall'hotel: bus 29 dalla fermata Senningerberg, Lou Hemmer (Quai 2, a 74 m) direzione 'Hesperange, Cité Um Schlass' fino a Gare Centrale (20 minuti, Mobiliteit), poi tram T1 direzione 'Luxexpo' fino a Hamilius (3 fermate, 5 minuti) e a piedi al Bock", cerca: "Bock Casemates Luxembourg" },
         { ora: "12:30", titolo: "Pranzo: Mousel's Cantine", nota: "Nel Grund: dal Bock circa 8 minuti a piedi (600 m), in discesa lungo la Montée de Clausen. Cucina tradizionale. Aperto lunedì–sabato 11:45–14:00 e 18:00–22:00", cerca: "Restaurant Mousel's Cantine 46 Montée de Clausen Luxembourg" },
         { ora: "pomeriggio", titolo: "Chemin de la Corniche", nota: "Da Mousel's Cantine circa 13 minuti a piedi (850 m), risalendo verso la città alta. Dal Bock invece sono 5 minuti quasi in piano", cerca: "Chemin de la Corniche Luxembourg" },
         { ora: "sera", titolo: "Mercatini / luci natalizie", nota: "Winterlights fino al 3 gennaio 2027. Orari nella scheda Attrazioni", cerca: "Luxembourg City Christmas market" }
@@ -47,10 +47,10 @@ const TRIP = {
       giorno: "Sabato 12 dic",
       titolo: "Vianden: castello e paese",
       voci: [
-        { ora: "mattina", titolo: "Treno Lussemburgo → Ettelbruck, poi bus 180 per Vianden", nota: "Circa 1,5 ore in totale. Verificate le coincidenze del sabato. Per arrivare alla stazione: bus 29 dalla fermata Senningerberg, Lou Hemmer (Quai 2, a 74 m dall'hotel) fino a Gare Centrale (16 minuti)", cerca: "" },
+        { ora: "8:48", titolo: "Bus 223, treno per Ettelbruck e bus 181 per Vianden", nota: "Coincidenza verificata su Mobiliteit, circa 1 ora e 30 in tutto. 8:48 bus 223 dalla fermata Senningerberg, Lou Hemmer (Quai 2, a 74 m dall'hotel) direzione 'Bonnevoie, Lycée Bouneweg' fino a Luxembourg, Gare Rocade (14 minuti); a piedi alla stazione (circa 8 minuti, 390 m). 9:16 treno IC 5331 direzione Gouvy, binario 3, fino a Ettelbruck (arrivo 9:43). 9:53 bus 181 direzione 'Eisenbach' dalla Gare routière di Ettelbruck, Quai D (3 minuti a piedi dal treno); arrivo a Vianden, Gare alle 10:18. Il treno IC passa ogni 2 ore: se perdete questa coincidenza cercate la successiva su Mobiliteit", cerca: "" },
         { ora: "mattina", titolo: "Castello di Vianden", nota: "Aperto dalle 10:00. Ultimo ingresso 30 minuti prima della chiusura", cerca: "Vianden Castle" },
         { ora: "pomeriggio", titolo: "Passeggiata nel paese e pranzo", nota: "Pranzo da Madame Mariannè, vedi scheda Luoghi", cerca: "Vianden Luxembourg" },
-        { ora: "sera", titolo: "Cena a Vianden e rientro", nota: "Cena all'Auberge Aal Veinen Beim Hunn. Verificate l'ultimo bus per il rientro", cerca: "Auberge Aal Veinen Beim Hunn Vianden" }
+        { ora: "sera", titolo: "Cena a Vianden e rientro", nota: "Cena all'Auberge Aal Veinen Beim Hunn (cucina 18:00–22:00). Rientro con bus 181, treno e bus 29 (Mobiliteit): partenza da Vianden alle 20:36 con arrivo alle 22:15, oppure alle 21:36 con arrivo alle 23:15. L'ultima corsa parte alle 22:36 e arriva alle 0:13", cerca: "Auberge Aal Veinen Beim Hunn Vianden" }
       ]
     },
     {
@@ -58,7 +58,7 @@ const TRIP = {
       titolo: "Rientro",
       voci: [
         { ora: "7:00 circa", titolo: "Sveglia e colazione in hotel", nota: "Colazione in hotel prima della partenza", cerca: "" },
-        { ora: "verso le 8:15", titolo: "Partenza dall'hotel per l'aeroporto", nota: "Check-out entro le 12:00. A piedi circa 10 minuti fino al terminal (arrivo circa 8:25). Davanti all'hotel c'è la fermata Senningerberg, Lou Hemmer, ma il bus 29 va verso la Gare Centrale e non al terminal: il percorso sicuro è a piedi. Chiedete in reception se c'è la navetta gratuita", cerca: "ibis budget Luxembourg Aéroport" },
+        { ora: "verso le 8:15", titolo: "Partenza dall'hotel per l'aeroporto", nota: "Check-out entro le 12:00. A piedi circa 10 minuti fino al terminal (arrivo circa 8:25). In alternativa, bus 29 dalla fermata Senningerberg, Lou Hemmer, Quai 1: parte alle 8:15 e arriva all'aeroporto alle 8:17 (corsa successiva 8:45 → 8:47, Mobiliteit). Chiedete in reception se c'è la navetta gratuita", cerca: "ibis budget Luxembourg Aéroport" },
         { ora: "10:10", titolo: "Volo per Napoli", nota: "Verificate sul sito easyJet l'anticipo consigliato per il check-in e il bagaglio", cerca: "Aeroporto di Lussemburgo" }
       ]
     }
@@ -119,14 +119,14 @@ const TRIP = {
     {
       nome: "Cattedrale Notre-Dame",
       sito: "https://www.visitluxembourg.com/place/cathedrale-notre-dame",
-      orari: "Lun–sab 8:00–18:00, domenica 8:00–19:00 (dati estivi 2026). Qualche fonte la dà chiusa la domenica: verificate",
+      orari: "Lun–sab 8:00–18:00, domenica 8:00–19:00 (Google Maps, 8 dicembre 2026)",
       prezzi: "Ingresso gratuito",
       note: ""
     },
     {
       nome: "Museo di Storia Naturale (natur musée)",
       sito: "https://mnhn.public.lu/en/planifiez-votre-visite/horaire-tarifs-acces.html",
-      orari: "Giovedì–sabato 10:00–18:00. Domenica e lunedì chiuso (dati ottobre 2026)",
+      orari: "Martedì 10:00–20:00, mercoledì–domenica 10:00–18:00, lunedì chiuso (Visit Luxembourg, settimana 8–14 dicembre 2026)",
       prezzi: "Adulti €7, gruppi (minimo 10 persone) €5. Prezzo bambini non trovato. Gratuito con LuxembourgPass",
       note: "Alternativa al maltempo"
     },
@@ -155,14 +155,14 @@ const TRIP = {
 
   // Ristoranti scelti per zona e giorno (valutazioni e orari da Google Maps, 6 dicembre 2026)
   ristoranti: [
-    { giorno: "Gio 10", zona: "Findel, vicino all'hotel", nome: "Airfield Living", tipo: "Ristorante moderno", voto: 4.6, orari: "Giovedì–domenica pranzo 12:00–13:30, cena dalle 19:00", nota: "Comodo per il pranzo dopo l'arrivo", telefono: "", cerca: "Airfield Living 6 Rue de Trèves Findel Luxembourg" },
+    { giorno: "Gio 10", zona: "Findel, vicino all'hotel", nome: "Airfield Living", tipo: "Ristorante moderno", voto: 4.6, orari: "Ristorante Fields: mercoledì–sabato pranzo 12:00–13:30 e cena 19:00–22:00; domenica solo pranzo (due domeniche al mese); lunedì e martedì chiuso", nota: "Comodo per il pranzo dopo l'arrivo", telefono: "", cerca: "Airfield Living 6 Rue de Trèves Findel Luxembourg" },
     { giorno: "Gio 10", zona: "Ville-Haute (centro)", nome: "Les Copains d'Abord", tipo: "Francese / europeo", voto: 4.6, orari: "Lunedì–venerdì 18:30–21:45, sabato 12:00–14:00 e 18:30–21:45, domenica chiuso", nota: "Porzioni abbondanti. Prenotate: la sera è piena", telefono: "+352 26 20 02 73", cerca: "Les Copains d'Abord 24 Rue de l'Eau Luxembourg" },
     { giorno: "Gio 10", zona: "Ville-Haute (alternativa)", nome: "Bistrot Presse", tipo: "Tradizionale lussemburghese e bistrot", voto: 4.6, orari: "Tutti i giorni 10:00–23:30", nota: "Di fronte al Palazzo Granducale. Piatti tradizionali", telefono: "+352 27 74 30 60", cerca: "Bistrot Presse 24 Rue du Marché-aux-Herbes Luxembourg" },
     { giorno: "Ven 11", zona: "Grund (pranzo)", nome: "Mousel's Cantine", tipo: "Tradizionale lussemburghese", voto: 4.0, orari: "Lunedì–sabato 11:45–14:00 e 18:00–22:00, domenica chiuso", nota: "Piatti tipici come i kniddelen e le salsicce al vino. Terrazza tranquilla", telefono: "+352 27 67 23 42", cerca: "Restaurant Mousel's Cantine 46 Montée de Clausen Luxembourg" },
     { giorno: "Ven 11", zona: "Grund (cena)", nome: "Notaro", tipo: "Pizzeria italiana", voto: 4.4, orari: "Mercoledì–domenica pranzo 12:00–14:00 e cena 19:00–22:00 (sabato solo cena), lunedì e martedì chiuso", nota: "Opzione di cucina italiana, con pizza e pasta", telefono: "", cerca: "Notaro 149 Rue de la Tour Jacob Luxembourg" },
-    { giorno: "Ven 11", zona: "Grund (cena alternativa)", nome: "The First Floor", tipo: "Cucina europea e cocktail", voto: 4.8, orari: "Mercoledì–sabato 18:00–01:00, lunedì, martedì e domenica chiuso", nota: "Più costoso: alcune recensioni segnalano conti alti. Prenotate", telefono: "+352 26 20 38 53", cerca: "The First Floor 4 Bisserweg Luxembourg" },
+    { giorno: "Ven 11", zona: "Grund (cena alternativa)", nome: "The First Floor", tipo: "Cucina europea e cocktail", voto: 4.8, orari: "Mercoledì e giovedì 18:00–24:00, venerdì e sabato 18:00–01:00; lunedì, martedì e domenica chiuso", nota: "Più costoso: alcune recensioni segnalano conti alti. Prenotate", telefono: "+352 26 20 38 53", cerca: "The First Floor 4 Bisserweg Luxembourg" },
     { giorno: "Sab 12", zona: "Vianden (pranzo)", nome: "Madame Mariannè", tipo: "Bistrot: pasta, grigliate, cucina semplice", voto: 4.5, orari: "Martedì, mercoledì e venerdì–domenica 11:00–21:00. Lunedì e giovedì chiuso", nota: "Sulla riva del fiume, sotto il castello. Servizio veloce", telefono: "+352 27 99 17 06", cerca: "Madame Mariannè 1 Rue du Vieux Marché Vianden" },
-    { giorno: "Sab 12", zona: "Vianden (cena)", nome: "Auberge Aal Veinen Beim Hunn", tipo: "Grigliate e cucina tradizionale", voto: 4.6, orari: "Sabato e domenica 10:00–01:00", nota: "Ottima per il gruppo: nelle recensioni un gruppo di 12 è stato accolto senza prenotazione. Prenotate comunque", telefono: "", cerca: "Auberge Aal Veinen Beim Hunn 114 Grand-Rue Vianden" },
+    { giorno: "Sab 12", zona: "Vianden (cena)", nome: "Auberge Aal Veinen Beim Hunn", tipo: "Grigliate e cucina tradizionale", voto: 4.6, orari: "Cucina 12:00–15:00 e 18:00–22:00, martedì chiuso (sito ufficiale)", nota: "Ottima per il gruppo: nelle recensioni un gruppo di 12 è stato accolto senza prenotazione. Prenotate comunque", telefono: "", cerca: "Auberge Aal Veinen Beim Hunn 114 Grand-Rue Vianden" },
     { giorno: "Sab 12", zona: "Vianden (cena alternativa)", nome: "Hot Stone Chalet", tipo: "Pietra calda e grigliate", voto: 4.1, orari: "Sabato 10:00–15:00 e 18:00–21:30, domenica 10:00–15:00 e 18:00–21:30", nota: "Prenotate in anticipo: nelle recensioni il servizio serale è lento senza prenotazione", telefono: "", cerca: "Restaurant Hot Stone Chalet 37 Rue du Sanatorium Vianden" }
   ],
 

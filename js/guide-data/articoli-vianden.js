@@ -20,7 +20,7 @@ GUIDA.articoli.push(
         "Per secoli fu la casa dei potenti **conti di Vianden**; poi, per eredità, passò alla casata di **Nassau**, quella dei re d'Olanda e, con un altro ramo, degli attuali granduchi."
       ]},
       { h: "Il viaggio è già una gita", p: [
-        "Per arrivarci: bus 29 fino alla Gare Centrale, treno fino a **Ettelbruck** e poi bus 180 che risale la valle fino a Vianden, circa un'ora e mezza in tutto. Dal finestrino vedrete cambiare il paesaggio: si entra nell'**Éislek**, il nord del Lussemburgo, la parte lussemburghese delle Ardenne, fatta di colline, boschi e paesini.",
+        "Per arrivarci: bus 223 fino alla stazione, treno fino a **Ettelbruck** e poi bus 181 che risale la valle fino a Vianden, circa un'ora e mezza in tutto. Dal finestrino vedrete cambiare il paesaggio: si entra nell'**Éislek**, il nord del Lussemburgo, la parte lussemburghese delle Ardenne, fatta di colline, boschi e paesini.",
         "Ettelbruck è legata alla memoria del generale americano **Patton**: nell'inverno 1944–45 il nord del Paese fu teatro della battaglia delle Ardenne, e la cittadina gli ha dedicato un museo. Patton stesso riposa nel cimitero militare americano di Lussemburgo, a Hamm."
       ]},
       { h: "Venduto a pezzi", p: [
