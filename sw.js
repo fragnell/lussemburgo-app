@@ -11,7 +11,7 @@
 //  Se aggiungete o rinominate un file, aggiornate FILE e VERSIONE.
 // ============================================================
 
-const VERSIONE = "lux-2026-12-08l";
+const VERSIONE = "lux-2026-12-08m";
 const CACHE_APP = "app-" + VERSIONE;
 const CACHE_MAPPA = "mappa-tasselli";
 const MAX_TASSELLI = 400;
@@ -65,6 +65,7 @@ const FILE = [
   "js/guide-data/svg.js",
   "js/guide-speciali.js",
   "js/guide.js",
+  "js/mangiare-data.js",
   "js/info.js",
   "js/itinerary.js",
   "js/map.js",
