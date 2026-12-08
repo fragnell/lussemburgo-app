@@ -65,11 +65,11 @@ const WeatherView = {
           </div>`;
         }).join("")}
       </div>
-      ${r && r.nota ? `<p class="muted small">Nota (${esc(TRIP.meteo.aggiornato)}): ${esc(r.nota)}</p>` : ""}
     </article>`;
   },
 
-  // Card con i valori giornalieri di TRIP.meteo
+  // Card con i valori giornalieri di TRIP.meteo (solo senza previsione online:
+  // le note scritte a mano restano qui, come riserva)
   _cardRipiego(g, i, r) {
     if (!r) return `<article class="card"><h3>${esc(g.giorno)}</h3><p class="muted">Nessun dato meteo.</p></article>`;
     return `<article class="card weather-day" style="--day:${ROUTE_DATA.coloriGiorni[i]}">

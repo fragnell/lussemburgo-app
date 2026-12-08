@@ -13,7 +13,10 @@ const Store = {
     rotte: "lux-rotte-v2",     // cache percorsi OSRM
     letti: "lux-letti-v1",     // articoli della Guida già letti
     quiz: "lux-quiz-v1",       // risposte ai mini quiz della Guida
-    sfida: "lux-sfida-v1"      // giocatori e partita della sfida di gruppo
+    sfida: "lux-sfida-v1",     // giocatori e partita della sfida di gruppo
+    profilo: "lux-profilo-v1", // chi usa questo telefono (Persone)
+    profiloSaltato: "lux-profilo-salta-v1", // "scelgo dopo" al primo avvio
+    missioni: "lux-missioni-v1" // missioni personali completate
   },
 
   // Legge un JSON; se localStorage non è disponibile restituisce il valore di riserva

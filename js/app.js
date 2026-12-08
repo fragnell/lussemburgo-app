@@ -76,6 +76,8 @@ const App = {
     window.addEventListener("popstate", daHash);
     this.vai(this._hash() || "itinerario", false);
     Offline.avvia();
+    // Profilo di chi usa questo telefono: saluto e, al primo avvio, la scelta
+    if (typeof Persone !== "undefined") { Persone.intestazione(); Persone.primoAvvio(); }
   },
 
   _hash() {

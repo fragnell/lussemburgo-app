@@ -50,6 +50,7 @@ const Itinerary = {
           <button class="btn btn-small btn-ghost" data-mappa-giorno="${gi}">${icon("map")} Percorso del giorno</button>
         </div>
         ${meteo}
+        ${typeof Persone !== "undefined" ? Persone.missioniGiorno(gi) : ""}
         <ol class="timeline">
           ${g.voci.map((v, vi) => this._voce(v, gi, vi)).join("")}
           ${extra.map(e => this._voceExtra(e, gi)).join("")}
@@ -87,6 +88,7 @@ const Itinerary = {
           ${v.cerca ? extLink(mapsLink(v.cerca), `${icon("pin")} Google Maps`, "btn btn-small btn-ghost") : ""}
         </div>
         ${typeof Glutine !== "undefined" ? Glutine.box(gi, vi) : ""}
+        ${typeof Persone !== "undefined" ? Persone.box(gi, vi) : ""}
       </div>
     </li>`;
   },
