@@ -86,6 +86,7 @@ const Itinerary = {
           ${sullaMappa ? `<button class="btn btn-small btn-ghost" data-mappa-giorno="${gi}" data-mappa-voce="${vi}">${icon("map")} Sulla mappa</button>` : ""}
           ${v.cerca ? extLink(mapsLink(v.cerca), `${icon("pin")} Google Maps`, "btn btn-small btn-ghost") : ""}
         </div>
+        ${typeof Glutine !== "undefined" ? Glutine.box(gi, vi) : ""}
       </div>
     </li>`;
   },

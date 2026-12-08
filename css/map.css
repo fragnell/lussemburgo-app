@@ -129,3 +129,24 @@ html.v3d-aperta, html.v3d-aperta body { overflow: hidden; }
 .v3d-pin.attiva .pin { transform: rotate(-45deg) scale(1.3); box-shadow: 0 0 0 4px rgba(255, 255, 255, .6), 0 4px 12px rgba(0, 0, 0, .4); }
 .v3d-pin.attiva { z-index: 2; }
 .v3d .maplibregl-ctrl-attrib { font-size: 11px; }
+
+/* ---------- Strato "Senza glutine" ---------- */
+.gf-mappa-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 2px 6px; }
+.gf-toggle .gf-sigla { width: 22px; height: 22px; font-size: .56rem; }
+.gf-toggle.attivo { background: var(--ok); border-color: var(--ok); color: #fff; }
+.gf-toggle.attivo .gf-sigla { background: #fff; color: var(--ok); }
+.gf-pin {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--gf); color: #fff; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+  font-size: 10px; font-weight: 800; font-style: normal; line-height: 1;
+}
+.gf-pin.gf-b { border-radius: 8px; }
+.gf-pin.gf-c { background: #fff; color: var(--warn); border: 2px dashed var(--warn); font-size: 14px; }
+.gf-legend .gf-pin { width: 22px; height: 22px; font-size: 8px; box-shadow: none; }
+.gf-legend .gf-pin.gf-c { font-size: 12px; }
+.gf-esclusi { font-size: .86rem; margin: 0 2px 8px; }
+.gf-esclusi summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.popup .btn { margin: 4px 0 2px; color: var(--accent-text); }
+.gf-pop-A { color: var(--ok); }
+.gf-pop-B { color: var(--info); }
+.gf-pop-C { color: var(--warn); }

@@ -35,6 +35,21 @@ Sotto la copertina della Guida ci sono tre pagine speciali:
   domande a testa e chi vuole può avere la modalità **Facile** (domande semplici, pensate per Ludovica). Le domande si possono
   far leggere ad alta voce.
 
+## Senza glutine
+
+Sotto le tappe in cui ha senso fermarsi a mangiare c'è il riquadro **Gluten free nei dintorni**: locali senza glutine
+vicini, con il tempo a piedi (calcolato su Google Maps), l'orario di quel giorno e i pulsanti *Sulla mappa*, *Raggiungi*
+(percorso a piedi in Google Maps) e *Dettagli*. Compaiono solo i locali interamente senza glutine o con esperienza
+documentata con i celiaci, e solo se sono aperti in quella parte della giornata.
+
+*Dettagli* apre la scheda del locale: contaminazione, formazione ALIG, recensioni di persone celiache con la data,
+orari dei quattro giorni, «Perché lo consigliamo», «Informazioni da confermare», il pulsante per contattarlo e la
+**frase in francese** sulla celiachia da copiare o far ascoltare.
+
+Nella scheda **Mappa** il pulsante **Senza glutine** mostra tutti i locali: verde = interamente senza glutine,
+blu = esperienza con i celiaci documentata, «?» arancione = opzioni da verificare (mai consigliati). Sotto c'è anche
+l'elenco dei locali controllati ed esclusi. Le informazioni sono state raccolte l'8 dicembre 2026: confermate sempre sul posto.
+
 ## Senza connessione
 
 Dopo la prima apertura con internet l'app resta salvata sul telefono (compare l'avviso «App salvata»): itinerario, Guida con
@@ -95,6 +110,8 @@ Non usate la navigazione privata (i file sparirebbero alla chiusura) e tenete co
   foto da Wikimedia Commons ridimensionate in `img/guida/`, con autore e licenza mostrati sotto ogni immagine.
   Pagine speciali in `js/guide-speciali.js` (missioni, angolo foto) e `js/sfida.js` (sfida di gruppo e domande extra).
 - **Uso offline:** `sw.js` salva i file elencati in `FILE`. Se aggiungete o rinominate un file, aggiornate quell'elenco e cambiate `VERSIONE`.
+- **Senza glutine:** locali, suggerimenti per tappa (chiave `"giorno-voce"`, con fascia oraria e tempi a piedi) e frase in francese
+  in `js/glutine-data.js`; riquadro, scheda e strato della mappa in `js/glutine.js`.
 - **Vista 3D:** `js/map3d.js`, con MapLibre GL 5.24.1 caricato da unpkg solo all'apertura (indirizzo e hash SRI in `Vista3D.LIB`)
   e lo stile «liberty» di OpenFreeMap. Si apre anche con l'indirizzo `#/mappa/3d`.
 - Codice: `js/app.js` (avvio, schede e registrazione di `sw.js`), `guide.js`, `itinerary.js`, `map.js`, `routing.js`, `gps.js`, `weather.js` + `weather-view.js`, `attractions.js`, `places.js`, `tickets.js`, `info.js`, `storage.js`, `ui.js`; stili in `css/`.

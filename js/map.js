@@ -31,6 +31,7 @@ const MapView = {
         <span><i class="lg lg-tram"></i>tram T1 (indicativo)</span>
         <span><i class="lg lg-auto"></i>treno / bus (approssimato col percorso in auto)</span>
       </div>
+      <div id="gf-mappa"></div>
       <div id="map-warn"></div>
       <div id="legs"></div>
       <p class="attrib">Mappa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> ·
@@ -68,6 +69,7 @@ const MapView = {
       this.tratti[gi] = Routing.pianifica(gi).map(t => ({ ...t, ris: null, layer: null }));
     });
     this._elencoTratti();
+    if (typeof Glutine !== "undefined") Glutine.collegaMappa(this.map); // strato "Senza glutine"
     this.mostra(this.giorno);
     this._calcolaTutto();
   },
