@@ -78,7 +78,7 @@ const GUIDA_FOTO = {
   "mudam": { src: "img/guida/mudam.jpg", w: 1000, h: 666, alt: "Il Mudam e il Fort Thüngen",
     autore: "Alexandre Prevot from Nancy, France", licenza: "CC BY-SA 2.0", licenzaUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     pagina: "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_d%27art_moderne_Grand-Duc_Jean_(52821842606).jpg" },
-  "melusina": { src: "img/guida/melusina.jpg", w: 1000, h: 750, alt: "La statua di Melusina sull'Alzette davanti a Neumünster",
+  "melusina": { src: "img/guida/melusina.jpg", w: 1000, h: 750, alt: "La statua di Melusina sull'Alzette, di fronte alla chiesa di San Giovanni (Neumünster)",
     autore: "GilPe", licenza: "CC BY-SA 3.0", licenzaUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     pagina: "https://commons.wikimedia.org/wiki/File:Luxembourg,_%C3%89glise_Saint-Jean_(Neum%C3%BCnster)_c%C3%B4t%C3%A9_Alzette_(101).jpg" }
 };

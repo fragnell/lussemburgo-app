@@ -176,17 +176,18 @@ GUIDA.articoli.push(
         "Nel **963** il conte **Sigfrido** ottenne lo sperone roccioso del Bock e ci costruì un castello: è la data di nascita di Lussemburgo. La leggenda racconta che sposò la bellissima **Melusina**, che gli chiese una sola cosa: lasciarla sola un giorno alla settimana.",
         "Sigfrido promise, ma la curiosità vinse: la spiò e la vide nel bagno con una **coda di sirena**. Scoperta, Melusina si tuffò nell'Alzette e sparì nella roccia.",
         "Si dice che sia ancora lì, sotto il Bock, a lavorare a maglia: un punto all'anno. Se finirà il lavoro, la città sparirà con lei… quindi meglio che vada piano!",
-        "Dal 2015 Melusina è tornata: una statua moderna, stampata in 3D dall'artista **Serge Ecker**, sta sulla riva dell'Alzette davanti a Neumünster, in Rue Plaetis."
+        "Dal 2015 Melusina è tornata: una statua moderna, stampata in 3D dall'artista **Serge Ecker**, sta in Rue Plaetis, sulla riva dell'Alzette proprio di fronte alla chiesa di San Giovanni, ma dall'altra parte del fiume: dall'abbazia di Neumünster, passando per il ponte, sono circa cinque minuti a piedi."
       ]},
       { h: "Un giro ad anello", p: [
-        "Un'idea per giovedì pomeriggio: scendete con l'ascensore del Plateau du Saint-Esprit, camminate lungo il fiume fino a **Neumünster** e alla statua di Melusina, poi risalite a piedi per la **Montée du Grund** verso la città alta. Con calma è un'ora abbondante, tra salite e scalinate: perfetto prima del tram delle 18:15 da Hamilius.",
+        "Un'idea per giovedì pomeriggio: scendete con l'ascensore del Plateau du Saint-Esprit e camminate fino a **Neumünster**; da lì, attraversato il fiume, in cinque minuti siete alla statua di Melusina. Per tornare su, Google Maps indica la salita per **Rue Sosthène Weis** e Rue Wiltheim fino alla Grand-Rue: circa un chilometro e 16 minuti fino a Hamilius, con una sessantina di metri di dislivello. Chi è stanco può tornare all'ascensore e risalire con quello, che funziona fino a mezzanotte.",
+        "Con calma e qualche sosta è un'ora abbondante, tra salite e scalinate: perfetto prima del tram delle 18:15 da Hamilius.",
         "Quando fa buio il Grund si accende: le finestre dei locali, i lampioni sul fiume e, in alto, le mura illuminate. Se avete bisogno di scaldarvi, il caffè di Neumünster e i locali lungo il fiume sono a portata di mano."
       ]}
     ],
     box: [
       { tipo: "nonPerdere", voci: ["L'abbazia di Neumünster vista dal ponte", "La statua di Melusina sulla riva dell'Alzette", "Le case lungo il fiume con le luci della sera"] },
       { tipo: "curiosita", voci: ["Il nome Lussemburgo viene da «Lucilinburhuc», il nome del castello di Sigfrido: vuol dire più o meno «piccolo castello»."] },
-      { tipo: "ludovica", voci: ["Raccontatele la storia di Melusina mentre scendete, poi andate a cercarla: la sirena sta sulla riva del fiume, davanti all'abbazia!"] },
+      { tipo: "ludovica", voci: ["Raccontatele la storia di Melusina mentre scendete, poi andate a cercarla: la sirena sta sulla riva del fiume, proprio di fronte alla chiesa dell'abbazia, ma dall'altra parte dell'acqua!"] },
       { tipo: "foto", voci: ["Dal ponte sull'Alzette davanti a Neumünster entrano fiume, abbazia e, in alto, le mura della città. Al tramonto si accendono le luci e la scena diventa una cartolina."] }
     ],
     quiz: [
@@ -223,7 +224,7 @@ GUIDA.articoli.push(
       ]},
       { h: "Come si visita", p: [
         "Si entra dalla Montée de Clausen e si gira da soli seguendo il percorso, per al massimo 45 minuti. Dalle **feritoie** si vedono il Grund, l'abbazia di Neumünster e il **Pont du Château** (1735), che collega il Bock alla città. Non perdete la **cripta archeologica**, con i resti del castello delle origini.",
-        "Gli ingressi a dicembre iniziano alle 10:45: arrivando presto avete tutto il tempo prima del pranzo da Mousel's Cantine, che è a pochi passi. Il percorso dall'hotel è nell'itinerario (bus 29, tram T1 e un tratto a piedi): partite con un po' di margine."
+        "Gli ingressi a dicembre iniziano alle 10:45: arrivando presto avete tutto il tempo prima del pranzo da Mousel's Cantine, a circa 8 minuti a piedi, in discesa lungo la Montée de Clausen. Il percorso dall'hotel è nell'itinerario (bus 29, tram T1 e un tratto a piedi): da Hamilius al Bock sono circa 11 minuti, quasi in piano. Partite con un po' di margine."
       ]},
       { h: "Com'è dentro", p: [
         "Le casematte non sono una grotta buia: sono corridoi e sale scavati nella roccia, con scale strette, archi e aperture che si affacciano sul vuoto. Si passa dalla penombra alla luce delle feritoie, che incorniciano la valle come quadri.",
@@ -269,7 +270,7 @@ GUIDA.articoli.push(
     testo: [
       { h: "Una passeggiata sulle mura", p: [
         "Il **Chemin de la Corniche** è una passeggiata pedonale sulle mura della vecchia fortezza, a picco sulla valle dell'Alzette. È breve, ma ogni passo regala un panorama: per questo è soprannominata «**il balcone più bello d'Europa**».",
-        "Dall'alto vedete tutto il Grund: l'abbazia di Neumünster con il suo grande cortile, la chiesa di San Giovanni, le case lungo il fiume e, sul versante opposto, le fortificazioni del Rham. Dal Bock ci si arriva a piedi in pochi minuti, con un po' di salita.",
+        "Dall'alto vedete tutto il Grund: l'abbazia di Neumünster con il suo grande cortile, la chiesa di San Giovanni, le case lungo il fiume e, sul versante opposto, le fortificazioni del Rham. Dal Bock ci si arriva a piedi in cinque minuti, quasi in piano; da Mousel's Cantine, che sta più in basso, sono circa 13 minuti.",
         "La passeggiata fa parte del **Circuit Wenzel**, un percorso a piedi che racconta mille anni di storia della fortezza."
       ]},
       { h: "Chi ha costruito queste mura", p: [
@@ -330,7 +331,7 @@ GUIDA.articoli.push(
         "**Place Guillaume II**: Winterkids per i più piccoli, con il calendario dell'Avvento"
       ]},
       { p: [
-        "Orari nei giorni del viaggio: giovedì 11–21, venerdì e sabato 11–22, domenica 11–21. Venerdì sera è il momento giusto: dopo la Corniche si sale verso Place de la Constitution e si prosegue fino a Place d'Armes."
+        "Orari nei giorni del viaggio: giovedì 11–21, venerdì e sabato 11–22, domenica 11–21. Venerdì sera è il momento giusto: dalla Corniche si va a piedi fino a Place de la Constitution e si prosegue fino a Place d'Armes."
       ]},
       { h: "La Gëlle Fra", p: [
         "In Place de la Constitution svetta un obelisco con in cima una donna dorata che porge una corona d'alloro: è la **Gëlle Fra**, la «signora d'oro», il monumento ai caduti inaugurato nel 1923, opera di Claus Cito.",
@@ -341,7 +342,7 @@ GUIDA.articoli.push(
         "Di solito le bevande calde si servono in tazze con **cauzione**: restituite la tazza e vi ridanno i soldi, oppure tenetela come ricordo."
       ]},
       { h: "Come organizzare la serata", p: [
-        "Dalla Corniche salite verso **Place de la Constitution**, con la Gëlle Fra e la vista sulla Pétrusse, poi proseguite verso **Place d'Armes** e **Place Guillaume II**, vicine tra loro. Per finire, **Place Hamilius** con il grande albero: lì c'è anche la fermata del tram per tornare in hotel.",
+        "Dalla Corniche a **Place de la Constitution**, con la Gëlle Fra e la vista sulla Pétrusse, sono una decina di minuti quasi in piano. Da lì **Place d'Armes** è a 4 minuti e **Place Guillaume II** a 2 minuti più in là. Per finire, **Place Hamilius** con il grande albero, a circa 6 minuti: lì c'è anche la fermata del tram per tornare in hotel. In tutto circa un chilometro e mezzo, una ventina di minuti di cammino senza contare le soste.",
         "Per il rientro: tram T1 da Hamilius in direzione «Findel - Luxembourg Airport», circa 25 minuti, poi a piedi fino all'hotel. La sera umida punge: guanti e cappello fanno la differenza, e una tazza calda tra una piazza e l'altra aiuta parecchio."
       ]}
     ],
