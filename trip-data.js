@@ -38,8 +38,8 @@ const TRIP = {
       titolo: "Città alta e fortificazioni",
       voci: [
         { ora: "mattina", titolo: "Casematte del Bock", nota: "Gallerie scavate nella roccia, in Montée de Clausen. Orari e prezzi nella scheda Attrazioni. Dall'hotel: bus 29 dalla fermata Senningerberg, Lou Hemmer (Quai 2, a 74 m) direzione 'Hesperange, Cité Um Schlass' fino a Gare Centrale (16 minuti), poi tram T1 direzione 'Luxexpo' fino a Hamilius (3 fermate, 5 minuti) e a piedi al Bock", cerca: "Bock Casemates Luxembourg" },
-        { ora: "12:30", titolo: "Pranzo: Mousel's Cantine", nota: "Nel Grund, a pochi passi dal Bock. Cucina tradizionale. Aperto lunedì–sabato 11:45–14:00 e 18:00–22:00", cerca: "Restaurant Mousel's Cantine 46 Montée de Clausen Luxembourg" },
-        { ora: "pomeriggio", titolo: "Chemin de la Corniche", nota: "Dal Bock si sale a piedi verso la passeggiata panoramica (scale e salite)", cerca: "Chemin de la Corniche Luxembourg" },
+        { ora: "12:30", titolo: "Pranzo: Mousel's Cantine", nota: "Nel Grund: dal Bock circa 8 minuti a piedi (600 m), in discesa lungo la Montée de Clausen. Cucina tradizionale. Aperto lunedì–sabato 11:45–14:00 e 18:00–22:00", cerca: "Restaurant Mousel's Cantine 46 Montée de Clausen Luxembourg" },
+        { ora: "pomeriggio", titolo: "Chemin de la Corniche", nota: "Da Mousel's Cantine circa 13 minuti a piedi (850 m), risalendo verso la città alta. Dal Bock invece sono 5 minuti quasi in piano", cerca: "Chemin de la Corniche Luxembourg" },
         { ora: "sera", titolo: "Mercatini / luci natalizie", nota: "Winterlights fino al 3 gennaio 2027. Orari nella scheda Attrazioni", cerca: "Luxembourg City Christmas market" }
       ]
     },
