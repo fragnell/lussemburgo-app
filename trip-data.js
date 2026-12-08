@@ -21,6 +21,9 @@ const TRIP = {
       giorno: "Giovedì 10 dic",
       titolo: "Arrivo e primo giro in centro",
       voci: [
+        { ora: "5:30", titolo: "Ritrovo al garage", nota: "Il ragazzo del garage vi accompagna all'aeroporto di Napoli Capodichino, con arrivo entro le 6:00", cerca: "" },
+        { ora: "6:00", titolo: "Aeroporto di Napoli Capodichino", nota: "Solo bagaglio sotto il sedile: niente consegna bagagli, si va dritti ai controlli di sicurezza. Checklist dello zaino nella scheda Guida", cerca: "Aeroporto di Napoli Capodichino" },
+        { ora: "7:00", titolo: "Volo Napoli → Lussemburgo", nota: "Arrivo previsto a Findel verso le 9:10", cerca: "" },
         { ora: "circa 9:30", titolo: "Dall'aeroporto all'ibis budget", nota: "Solo bagaglio a mano: niente ritiro bagagli. A piedi dal terminal circa 10 minuti. Lasciate le borse alla reception (circa 10 minuti), poi check-in dalle 15:00. Giovedì è prevista pioggia: portate l'ombrello", cerca: "ibis budget Luxembourg Aéroport" },
         { ora: "10:30", titolo: "Tram T1 dall'aeroporto a Hamilius (centro)", nota: "La fermata è davanti al terminal. Salite sul tram in direzione 'Gasperich, Stadion' e scendete a Hamilius dopo circa 25 minuti. Passa ogni 8–10 minuti, gratuito. Alternativa verificata su Google Maps: dalla fermata Senningerberg, Lou Hemmer (Quai 2, a 74 m dall'hotel) bus 29 direzione 'Hesperange, Cité Um Schlass' fino a Gare Centrale (16 minuti), poi tram T1 direzione 'Luxexpo' fino a Hamilius (3 fermate, 5 minuti): circa 30 minuti in tutto", cerca: "Hamilius Luxembourg" },
         { ora: "11:00", titolo: "Centro: Place Guillaume II, Grand-Rue e Cattedrale Notre-Dame", nota: "La cattedrale è aperta dalle 8:00 alle 18:00 (orari estivi 2026)", cerca: "Cathedrale Notre-Dame Luxembourg" },
@@ -109,9 +112,9 @@ const TRIP = {
     {
       nome: "Casematte del Bock",
       sito: "https://www.visitluxembourg.com/place/bock-casemates-luxembourg",
-      orari: "Ingresso libero 7 giorni su 7, a intervalli di 15 minuti negli orari di apertura. Orari di dicembre non trovati: verificate prima. Visita guidata del sabato con orari 11:30 e 14:30 (dati pubblicati fino al 5 dicembre)",
-      prezzi: "Visita guidata: adulti €20, studenti e over 60 €16, bambini 4–12 anni €10. Visita libera: prezzo 2026 non trovato",
-      note: "Prenotazione consigliata per la visita guidata (massimo 20 persone)"
+      orari: "Dicembre 2026: tutti i giorni, ingressi dalle 10:45 alle 14:45 (ultimo ingresso), a fasce orarie. Chiuso 25 dicembre e 1 gennaio; dal 26 dicembre al 3 gennaio 9:45–17:00. Visita libera di massimo 45 minuti. Visita guidata del sabato con orari 11:30 e 14:30 (dati pubblicati fino al 5 dicembre)",
+      prezzi: "Visita libera: adulti €11, studenti e over 60 €9, bambini 4–12 anni €5,50, sotto i 4 anni gratis. Visita guidata: adulti €20, studenti e over 60 €16, bambini 4–12 anni €10",
+      note: "Biglietti online, al Luxembourg City Tourist Office in Place Guillaume II o all'ingresso in Montée de Clausen. Prenotazione consigliata per la visita guidata (massimo 20 persone). Orari e prezzi della visita libera dal sito ufficiale luxembourg-city.com, verificati l'8 dicembre 2026"
     },
     {
       nome: "Cattedrale Notre-Dame",
@@ -139,12 +142,12 @@ const TRIP = {
       sito: "https://new.castle-vianden.lu/gb/?p=57764",
       orari: "Tutti i giorni dalle 10:00. Chiuso 25 dicembre e 1 gennaio. Ultimo ingresso 30 minuti prima della chiusura. Per il 12 dicembre dato indicativo 10:00–16:00",
       prezzi: "Adulti €13, bambini 6–12 anni €4, sotto i 6 anni gratis, studenti 13–25 anni con tesserino €7. Audioguida €2. Gratuito con LuxembourgPass",
-      note: "Gita del sabato 12 dicembre. Funivia per il castello: non verificata per dicembre"
+      note: "Gita del sabato 12 dicembre. La seggiovia di Vianden funziona solo da aprile a ottobre: a dicembre al castello si sale a piedi (salita ripida)"
     },
     {
       nome: "Winterlights: mercatini di Natale",
       sito: "https://www.vdl.lu/en/visiting/leisure-and-recreation/festivals-fairs-and-events/winterlights-0",
-      orari: "Dal 20 novembre 2026 al 3 gennaio 2027. Mercato Staater Maart su Place Guillaume II: mercoledì e sabato 7:30–14:00",
+      orari: "Dal 20 novembre 2026 al 3 gennaio 2027. Mercatini: giovedì e domenica 11:00–21:00, venerdì e sabato 11:00–22:00. Sei luoghi: Place d'Armes, Place de la Constitution, Kinnekswiss, Place de Paris, Place Hamilius, Place Guillaume II. Mercato Staater Maart su Place Guillaume II: mercoledì e sabato 7:30–14:00",
       prezzi: "Ingresso libero per i mercatini (non verificato in modo esplicito). Attività per bambini e giostre a pagamento",
       note: "Il 12 dicembre, tra le 15 e le 17, è prevista un'esibizione di banda in una piazza dei mercatini (fonte non ufficiale)"
     }

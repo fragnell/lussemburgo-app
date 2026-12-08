@@ -24,6 +24,7 @@ const Routing = {
     const tratti = [];
     let corrente = cfg.partenza;
     cfg.voci.forEach((v, vi) => {
+      if (!v.punto) return; // tappa fuori dal Lussemburgo (es. partenza da Napoli): niente percorso
       (v.tratti || []).forEach(t => {
         const verso = t.verso || v.punto;
         if (verso !== corrente) {
@@ -37,6 +38,14 @@ const Routing = {
       corrente = v.punto;
     });
     return tratti;
+  },
+
+  // Numero della tappa sulla mappa (1, 2, 3…): conta solo le voci con un punto,
+  // così le tappe di partenza da Napoli non spostano la numerazione
+  numero(giorno, voce) {
+    const cfg = ROUTE_DATA.giorni[giorno];
+    if (!cfg || !cfg.voci[voce] || !cfg.voci[voce].punto) return null;
+    return cfg.voci.slice(0, voce + 1).filter(v => v.punto).length;
   },
 
   // Calcola un tratto: restituisce {coords, km, min, esito}

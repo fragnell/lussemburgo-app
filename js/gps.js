@@ -83,8 +83,9 @@ const GPS = {
     const cfg = ROUTE_DATA.giorni[giorno];
     for (let vi = 0; vi < cfg.voci.length; vi++) {
       if (Store.isFatta(`base-${giorno}-${vi}`)) continue;
+      if (!cfg.voci[vi].punto) continue; // tappe in Italia (partenza): non hanno un punto sulla mappa
       const p = ROUTE_DATA.punti[cfg.voci[vi].punto];
-      return { giorno, voce: vi, oggi, titolo: TRIP.itinerario[giorno].voci[vi].titolo, pos: p.pos, nome: p.nome };
+      return { giorno, voce: vi, numero: Routing.numero(giorno, vi), oggi, titolo: TRIP.itinerario[giorno].voci[vi].titolo, pos: p.pos, nome: p.nome };
     }
     return { giorno, oggi, voce: null };
   },
@@ -101,7 +102,7 @@ const GPS = {
     const km = distanzaKm(this.ultima, t.pos);
     this._messaggio(`<div class="card gps-card" style="--day:${ROUTE_DATA.coloriGiorni[t.giorno]}">
       <p class="small muted">Prossima tappa · ${esc(g)}${accTxt}</p>
-      <h3>${t.voce + 1}. ${esc(t.titolo)}</h3>
+      <h3>${t.numero}. ${esc(t.titolo)}</h3>
       <p><b>${fmtKm(km)}</b> in linea d'aria da te</p>
       <div class="stop-actions">
         <button class="btn btn-small" id="gps-percorso">${icon("walk")} Percorso a piedi</button>

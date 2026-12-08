@@ -62,8 +62,11 @@ const Itinerary = {
     const id = `base-${gi}-${vi}`;
     const fatta = Store.isFatta(id);
     const cfg = (ROUTE_DATA.giorni[gi] || { voci: [] }).voci[vi];
+    const sullaMappa = cfg && cfg.punto; // le tappe in Italia non hanno punto, mappa né meteo
     // Icone dei mezzi usati per arrivare a questa tappa
     const mezzi = cfg ? [...new Set((cfg.tratti || []).map(t => t.modo))] : [];
+    // Articoli della Guida collegati a questa tappa
+    const articoli = typeof Guide !== "undefined" ? Guide.perTappa(gi, vi) : [];
     return `<li class="stop ${fatta ? "done" : ""}" data-stop="${id}">
       <label class="check" aria-label="Segna come fatto">
         <input type="checkbox" data-done="${id}" data-giorno="${gi}" ${fatta ? "checked" : ""}>
@@ -72,13 +75,15 @@ const Itinerary = {
       <div class="stop-body">
         <div class="stop-meta">
           <span class="time">${esc(v.ora)}</span>
+          ${cfg && cfg.mezzo ? `<span class="mode">${icon(cfg.mezzo)}</span>` : ""}
           ${mezzi.map(m => `<span class="mode" title="${MODI[m].label}">${icon(MODI[m].icona)}</span>`).join("")}
-          ${Weather.chipTappa(gi, v.ora)}
+          ${sullaMappa ? Weather.chipTappa(gi, v.ora) : ""}
         </div>
         <h3>${esc(v.titolo)}</h3>
         ${v.nota ? `<p class="muted">${esc(v.nota)}</p>` : ""}
         <div class="stop-actions">
-          ${cfg ? `<button class="btn btn-small btn-ghost" data-mappa-giorno="${gi}" data-mappa-voce="${vi}">${icon("map")} Sulla mappa</button>` : ""}
+          ${articoli.map(a => `<a class="btn btn-small btn-read" href="#/guida/${a.id}">${icon("book")} ${esc(a.linkTesto || "Leggi del posto")}</a>`).join("")}
+          ${sullaMappa ? `<button class="btn btn-small btn-ghost" data-mappa-giorno="${gi}" data-mappa-voce="${vi}">${icon("map")} Sulla mappa</button>` : ""}
           ${v.cerca ? extLink(mapsLink(v.cerca), `${icon("pin")} Google Maps`, "btn btn-small btn-ghost") : ""}
         </div>
       </div>

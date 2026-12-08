@@ -69,8 +69,12 @@ const ROUTE_DATA = {
   // Bus 29 Lou Hemmer → Gare Centrale verificato su Google Maps il 6/12/2026.
   // "google" = distanza e tempo presi da Google Maps quando OpenStreetMap non ha il passaggio
   // pedonale (hotel → fermata: Google 74 m, OSRM 238–390 m): si disegna un tratto diretto.
+  // punto: null = tappa in Italia (partenza): niente mappa né meteo, solo un'icona del mezzo.
   giorni: [
     { partenza: "aeroporto", voci: [
+      { punto: null, mezzo: "home" },  // 5:30 ritrovo al garage
+      { punto: null, mezzo: "car" },   // 6:00 in auto a Capodichino
+      { punto: null, mezzo: "plane" }, // 7:00 volo per il Lussemburgo
       { punto: "hotel", tratti: [{ modo: "piedi" }] },
       { punto: "hamilius", tratti: [{ modo: "piedi", verso: "tramAeroporto" }, { modo: "tram", minuti: 25 }] },
       { punto: "cattedrale", tratti: [{ modo: "piedi" }] },

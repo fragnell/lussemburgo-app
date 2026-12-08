@@ -10,7 +10,9 @@ const Store = {
     extra: "lux-extra-v1",     // voci aggiunte a mano all'itinerario
     valigia: "lux-pack-v1",    // checklist "Cose da portare"
     meteo: "lux-meteo-v1",     // cache risposta Open-Meteo
-    rotte: "lux-rotte-v2"      // cache percorsi OSRM
+    rotte: "lux-rotte-v2",     // cache percorsi OSRM
+    letti: "lux-letti-v1",     // articoli della Guida già letti
+    quiz: "lux-quiz-v1"        // risposte ai mini quiz della Guida
   },
 
   // Legge un JSON; se localStorage non è disponibile restituisce il valore di riserva
@@ -29,6 +31,22 @@ const Store = {
       return true;
     } catch (e) {
       return false; // spazio esaurito o modalità privata
+    }
+  },
+
+  // Aggiornamenti una tantum dei dati salvati sul telefono
+  migra() {
+    // v2 (8/12/2026): giovedì ha 3 nuove tappe all'inizio (garage, Capodichino, volo),
+    // quindi le spunte "base-0-N" salvate prima diventano "base-0-(N+3)"
+    if (this.load("lux-schema", 1) < 2) {
+      const vecchie = this.load(this.KEYS.fatte, {});
+      const nuove = {};
+      Object.keys(vecchie).forEach(k => {
+        const m = /^base-0-(\d+)$/.exec(k);
+        nuove[m ? `base-0-${Number(m[1]) + 3}` : k] = vecchie[k];
+      });
+      this.save(this.KEYS.fatte, nuove);
+      this.save("lux-schema", 2);
     }
   },
 

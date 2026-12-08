@@ -1,7 +1,7 @@
 # Lussemburgo con gli amici · 10–13 dicembre 2026
 
-Guida del viaggio per il gruppo (5 persone): itinerario, mappa con i percorsi, meteo ora per ora,
-attrazioni, ristoranti, biglietti e numeri utili. Funziona nel browser del telefono, non serve installare nulla.
+Guida del viaggio per il gruppo (5 persone): itinerario, guida dei luoghi da leggere o ascoltare, mappa con i percorsi,
+meteo ora per ora, attrazioni, ristoranti, biglietti e numeri utili. Funziona nel browser del telefono, non serve installare nulla.
 
 ## Come aprirla
 
@@ -9,9 +9,20 @@ attrazioni, ristoranti, biglietti e numeri utili. Funziona nel browser del telef
 2. Consiglio: aggiungila alla schermata Home, così si apre come un'app.
    - **iPhone:** pulsante Condividi (quadrato con la freccia) → *Aggiungi alla schermata Home*.
    - **Android:** menu ⋮ di Chrome → *Aggiungi a schermata Home* (o *Installa app*).
-3. Le schede in alto: Itinerario, Mappa, Meteo, Attrazioni, Luoghi, Biglietti, Consigli, Utili.
+3. Le schede in alto: Itinerario, Guida, Mappa, Meteo, Attrazioni, Luoghi, Biglietti, Consigli, Utili.
 
 Le spunte sulle tappe, la checklist della valigia e i biglietti restano **solo sul vostro telefono**: ognuno ha i suoi.
+
+## La Guida
+
+Nella scheda **Guida** ci sono brevi letture (circa 3 minuti) sui posti del viaggio: storia, curiosità, angoli per le foto,
+cosa assaggiare e qualche idea per Ludovica. Ogni articolo ha:
+
+- il pulsante **Ascolta**, che lo legge ad alta voce (Pausa e Stop per fermarlo);
+- un **mini quiz** di due o tre domande;
+- le **fonti** usate, in fondo.
+
+Nell'itinerario, sotto le tappe, il pulsante **Leggi** apre l'articolo giusto. Gli articoli letti vengono segnati con una spunta.
 
 ## Come attivare il GPS ("Dove sono" nella scheda Mappa)
 
@@ -57,5 +68,7 @@ Non usate la navigazione privata (i file sparirebbero alla chiusura) e tenete co
 - Sito statico: HTML, CSS e JavaScript senza build. Per provarlo in locale: `python -m http.server 8000` e aprite `http://localhost:8000`.
 - **Dati del viaggio:** `trip-data.js` (itinerario, alloggio, attrazioni, ristoranti, consigli, emergenze, meteo di riserva).
 - **Coordinate e mezzi** per la mappa: `js/route-data.js` (stesso ordine delle voci di `trip-data.js`: se aggiungete una tappa, aggiungete anche qui il suo punto).
-- Codice: `js/app.js` (avvio e schede), `itinerary.js`, `map.js`, `routing.js`, `gps.js`, `weather.js` + `weather-view.js`, `attractions.js`, `places.js`, `tickets.js`, `info.js`, `storage.js`, `ui.js`; stili in `css/`.
+- **Guida:** testi in `js/guide-data/` (`indice.js` per le sezioni, `articoli-*.js` per gli articoli, `foto.js` per le foto e i crediti, `svg.js` per le illustrazioni);
+  foto da Wikimedia Commons ridimensionate in `img/guida/`, con autore e licenza mostrati sotto ogni immagine.
+- Codice: `js/app.js` (avvio e schede), `guide.js`, `itinerary.js`, `map.js`, `routing.js`, `gps.js`, `weather.js` + `weather-view.js`, `attractions.js`, `places.js`, `tickets.js`, `info.js`, `storage.js`, `ui.js`; stili in `css/`.
 - I file dei biglietti non vanno mai nel repository (vedi `.gitignore`).

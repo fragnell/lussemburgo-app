@@ -75,11 +75,12 @@ const MapView = {
     if (!cfg) return;
     const colore = ROUTE_DATA.coloriGiorni[gi];
     cfg.voci.forEach((v, vi) => {
+      if (!v.punto) return; // tappa senza posizione sulla mappa (partenza dall'Italia)
       const p = ROUTE_DATA.punti[v.punto];
       const voce = TRIP.itinerario[gi].voci[vi];
       const ico = L.divIcon({
         className: "",
-        html: `<div class="pin" style="--day:${colore}"><span>${vi + 1}</span></div>`,
+        html: `<div class="pin" style="--day:${colore}"><span>${Routing.numero(gi, vi)}</span></div>`,
         iconSize: [30, 38], iconAnchor: [15, 36], popupAnchor: [0, -32]
       });
       const m = L.marker(p.pos, { icon: ico, title: voce.titolo, riseOnHover: true })
@@ -210,13 +211,27 @@ const MapView = {
     }, 60);
   },
 
+  // Centra la mappa su un punto che non è una tappa numerata (usato dalla Guida)
+  mostraPunto(chiave) {
+    const p = ROUTE_DATA.punti[chiave];
+    if (!p) return;
+    this.mostra(-1);
+    if (!this.map) return;
+    clearTimeout(this._timerVista);
+    this._timerVista = setTimeout(() => {
+      this.map.invalidateSize();
+      this.map.setView(p.pos, 16);
+      L.popup().setLatLng(p.pos).setContent(`<div class="popup"><b>${esc(p.nome)}</b></div>`).openOn(this.map);
+    }, 60);
+  },
+
   // Rettangolo che contiene le tappe del giorno (o di tutto il viaggio)
   _limiti(giorno) {
     const punti = [];
     ROUTE_DATA.giorni.forEach((cfg, gi) => {
       if (giorno >= 0 && gi !== giorno) return;
       punti.push(ROUTE_DATA.punti[cfg.partenza].pos);
-      cfg.voci.forEach(v => punti.push(ROUTE_DATA.punti[v.punto].pos));
+      cfg.voci.forEach(v => v.punto && punti.push(ROUTE_DATA.punti[v.punto].pos));
     });
     return L.latLngBounds(punti);
   }

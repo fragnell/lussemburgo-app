@@ -7,6 +7,7 @@
 const App = {
   SCHEDE: [
     { id: "itinerario", nome: "Itinerario", icona: "calendar" },
+    { id: "guida", nome: "Guida", icona: "book" },
     { id: "mappa", nome: "Mappa", icona: "map" },
     { id: "meteo", nome: "Meteo", icona: "cloud" },
     { id: "attrazioni", nome: "Attrazioni", icona: "star" },
@@ -18,6 +19,9 @@ const App = {
   attiva: null,
 
   avvia() {
+    Store.migra(); // aggiorna i dati salvati da versioni precedenti dell'app
+    // La posizione della pagina la gestisce l'app (es. un articolo si apre dall'inizio)
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     this._intestazione();
     this._barraSchede();
 
@@ -72,12 +76,17 @@ const App = {
     $$("#tabs .tab").forEach(b => b.addEventListener("click", () => this.vai(b.dataset.tab)));
   },
 
-  // Mostra una scheda. aggiornaHash = false quando la chiamata arriva già dall'hash
-  vai(id, aggiornaHash = true) {
-    if (!this.SCHEDE.some(s => s.id === id)) id = "itinerario";
-    if (aggiornaHash && this._hash() !== id) {
-      history.pushState(null, "", "#/" + id);
+  // Mostra una scheda. aggiornaHash = false quando la chiamata arriva già dall'hash.
+  // Il percorso può avere una sottopagina: "guida/bock" apre l'articolo sul Bock.
+  vai(percorso, aggiornaHash = true) {
+    let [id, sotto] = String(percorso || "").split("/");
+    if (!this.SCHEDE.some(s => s.id === id)) { id = "itinerario"; sotto = ""; }
+    const hash = sotto ? `${id}/${sotto}` : id;
+    if (aggiornaHash && this._hash() !== hash) {
+      history.pushState(null, "", "#/" + hash);
     }
+    if (id === "guida") Guide.mostra(sotto || null);
+    else if (this.attiva === "guida") Voce.ferma(); // uscendo dalla Guida si ferma la lettura
     if (this.attiva === id) return;
     this.attiva = id;
     $$("#tabs .tab").forEach(b => {
@@ -88,7 +97,13 @@ const App = {
     });
     $$(".panel").forEach(p => p.classList.toggle("active", p.id === id));
     if (id === "mappa") MapView.attiva();
-    window.scrollTo({ top: Math.min(window.scrollY, $("#tabs").offsetTop), behavior: "auto" });
+    scrollSubito(Math.min(window.scrollY, this.inizioSchede()));
+  },
+
+  // Dove inizia la barra delle schede quando non è "attaccata" in alto
+  // (offsetTop di un elemento sticky cambia mentre si scorre, l'altezza dell'intestazione no)
+  inizioSchede() {
+    return $(".hero").offsetHeight;
   }
 };
 
