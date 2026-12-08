@@ -168,3 +168,7 @@ html.v3d-aperta, html.v3d-aperta body { overflow: hidden; }
 .pp-per { display: flex; align-items: center; gap: 4px; font-size: .8rem; font-weight: 600; }
 .pp-per .pp-avatar + .pp-avatar { margin-left: -6px; }
 .pp-popup a { font-size: .86rem; font-weight: 600; }
+
+/* Proposta alternativa di una tappa: goccia bianca con il numero nel colore del giorno */
+.pin-alt { background: #fff; border: 2px dashed var(--day); }
+.pin-alt span { color: var(--day); }

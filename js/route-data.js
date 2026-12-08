@@ -20,6 +20,7 @@ const ROUTE_DATA = {
     aeroporto:     { nome: "Aeroporto (terminal)",       pos: [49.6343, 6.2160] },
     hotel:         { nome: "ibis budget Luxembourg Aéroport", pos: [49.63353, 6.20959] }, // Google Maps
     dierfgen:      { nome: "Um Dierfgen",                pos: [49.61215, 6.13163] }, // Google Maps
+    umEck:         { nome: "Brasserie Um Eck (Hostert)", pos: [49.65933, 6.23258] }, // Google Maps
     louHemmer:     { nome: "Bus: Senningerberg, Lou Hemmer (Quai 2)", pos: [49.63304, 6.21063] }, // Google Maps
     tramAeroporto: { nome: "Tram: Findel - Luxembourg Airport", pos: [49.63540, 6.21735] },
     hamilius:      { nome: "Tram: Hamilius",             pos: [49.61112, 6.12617] },
@@ -81,7 +82,7 @@ const ROUTE_DATA = {
       { punto: "cattedrale", tratti: [{ modo: "piedi" }] },
       { punto: "bistrotPresse", tratti: [{ modo: "piedi" }] },
       { punto: "grund", tratti: [{ modo: "piedi" }] },
-      { punto: "dierfgen", tratti: [{ modo: "piedi" }] },
+      { punto: "dierfgen", alternativa: "umEck", tratti: [{ modo: "piedi" }] }, // alternativa: cena vicino all'hotel
       { punto: "hotel", tratti: [{ modo: "piedi", verso: "hamilius" }, { modo: "tram", verso: "tramAeroporto", minuti: 25 }, { modo: "piedi" }] }
     ]},
     { partenza: "hotel", voci: [

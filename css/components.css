@@ -429,3 +429,19 @@ html.gf-aperta, html.gf-aperta body { overflow: hidden; }
   font-style: italic;
 }
 .nota-voce { white-space: pre-line; } /* "\n" nelle note dell'itinerario = nuovo paragrafo */
+
+/* Tappa con più proposte (es. cena in centro o vicino all'hotel) */
+.scelte { display: grid; gap: 10px; margin: 10px 0 4px; }
+.scelta {
+  position: relative; padding: 12px 12px 10px; border-radius: 14px;
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--day);
+}
+.scelta h4 { margin: 2px 0 0; font-size: 1.02rem; }
+.scelta p { margin: 4px 0; }
+.scelta .ico { color: var(--muted); }
+.scelta .btn .ico { color: inherit; }
+.scelta-testo { font-size: .9rem; }
+.scelta-tag {
+  display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--day); background: color-mix(in srgb, var(--day) 12%, transparent); padding: 2px 9px; border-radius: 999px;
+}

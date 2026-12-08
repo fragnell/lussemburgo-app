@@ -7,6 +7,7 @@ const MapView = {
   map: null,
   gruppi: [],          // un layer group per giorno
   marker: [],          // marker[giorno][voce]
+  alternative: [],     // alternative[giorno][voce]: marker della proposta alternativa di una tappa
   tratti: [],          // tratti[giorno] = [{...tratto, ris, layer}]
   giorno: -1,          // giorno selezionato (-1 = tutti)
   _pronta: false,
@@ -66,6 +67,7 @@ const MapView = {
     TRIP.itinerario.forEach((g, gi) => {
       this.gruppi[gi] = L.layerGroup().addTo(this.map);
       this.marker[gi] = [];
+      this.alternative[gi] = [];
       this._marcatori(gi);
       this.tratti[gi] = Routing.pianifica(gi).map(t => ({ ...t, ris: null, layer: null }));
     });
@@ -110,6 +112,32 @@ const MapView = {
         </div>`);
       m.addTo(this.gruppi[gi]);
       indici.forEach(vi => { this.marker[gi][vi] = m; });
+    });
+
+    // Proposta alternativa di una tappa (es. cena vicino all'hotel): marker bianco con lo stesso numero
+    cfg.voci.forEach((v, vi) => {
+      if (!v.alternativa) return;
+      const p = ROUTE_DATA.punti[v.alternativa];
+      const voce = TRIP.itinerario[gi].voci[vi];
+      const s = (voce.scelte || []).find(x => x.alternativa) || {};
+      const n = Routing.numero(gi, vi);
+      const ico = L.divIcon({
+        className: "",
+        html: `<div class="pin pin-alt" style="--day:${colore}"><span>${n}</span></div>`,
+        iconSize: [30, 38], iconAnchor: [15, 36], popupAnchor: [0, -32]
+      });
+      const strada = s.cerca ? "https://www.google.com/maps/dir/?api=1&travelmode=" + (s.viaggio || "driving") +
+        "&destination=" + encodeURIComponent(s.cerca).replace(/%20/g, "+") : "";
+      this.alternative[gi][vi] = L.marker(p.pos, { icon: ico, title: p.nome, riseOnHover: true })
+        .bindPopup(`<div class="popup">
+          <span class="popup-day" style="color:${colore}">${n}. ${esc(TRIP.itinerario[gi].giorno)} · alternativa ${esc((s.etichetta || "").toLowerCase())}</span>
+          <b>${esc(s.nome || p.nome)}</b>
+          ${s.orari ? `<span class="small">${esc(s.orari)}</span>` : ""}
+          ${s.come ? `<span class="muted small">${esc(s.come)}</span>` : ""}
+          ${strada ? `<a href="${strada}" target="_blank" rel="noopener">Indicazioni</a>` : ""}
+          ${s.tel ? `<a href="tel:${esc(s.tel.replace(/\s/g, ""))}">Prenota ${esc(s.tel)}</a>` : ""}
+        </div>`, { maxWidth: 260, autoPanPaddingTopLeft: L.point(50, 12) })
+        .addTo(this.gruppi[gi]);
     });
   },
 
@@ -204,7 +232,7 @@ const MapView = {
   },
 
   // Mostra un giorno (o tutti, con -1) e, se indicata, apre il popup di una tappa
-  mostra(giorno, voce = null) {
+  mostra(giorno, voce = null, alternativa = false) {
     if (!this._pronta) { this.giorno = giorno; this.attiva(); }
     this.giorno = giorno;
     $$("#map-days .chip").forEach(c => c.classList.toggle("active", Number(c.dataset.giorno) === giorno));
@@ -219,8 +247,9 @@ const MapView = {
     clearTimeout(this._timerVista);
     this._timerVista = setTimeout(() => {
       this.map.invalidateSize();
-      if (voce != null && this.marker[giorno] && this.marker[giorno][voce]) {
-        const m = this.marker[giorno][voce];
+      const elenco = alternativa ? this.alternative : this.marker;
+      if (voce != null && elenco[giorno] && elenco[giorno][voce]) {
+        const m = elenco[giorno][voce];
         this.map.setView(m.getLatLng(), 16);
         m.openPopup();
       } else {
@@ -249,7 +278,10 @@ const MapView = {
     ROUTE_DATA.giorni.forEach((cfg, gi) => {
       if (giorno >= 0 && gi !== giorno) return;
       punti.push(ROUTE_DATA.punti[cfg.partenza].pos);
-      cfg.voci.forEach(v => v.punto && punti.push(ROUTE_DATA.punti[v.punto].pos));
+      cfg.voci.forEach(v => {
+        if (v.punto) punti.push(ROUTE_DATA.punti[v.punto].pos);
+        if (v.alternativa) punti.push(ROUTE_DATA.punti[v.alternativa].pos);
+      });
     });
     return L.latLngBounds(punti);
   }

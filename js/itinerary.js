@@ -83,15 +83,36 @@ const Itinerary = {
         </div>
         <h3>${esc(v.titolo)}</h3>
         ${v.nota ? `<p class="muted nota-voce">${esc(v.nota)}</p>` : ""}
+        ${v.scelte ? `<div class="scelte">${v.scelte.map(s => this._scelta(s, gi, vi)).join("")}</div>` : ""}
         <div class="stop-actions">
           ${articoli.map(a => `<a class="btn btn-small btn-read" href="#/guida/${a.id}">${icon("book")} ${esc(a.linkTesto || "Leggi del posto")}</a>`).join("")}
-          ${sullaMappa ? `<button class="btn btn-small btn-ghost" data-mappa-giorno="${gi}" data-mappa-voce="${vi}">${icon("map")} Sulla mappa</button>` : ""}
-          ${v.cerca ? extLink(mapsLink(v.cerca), `${icon("pin")} Google Maps`, "btn btn-small btn-ghost") : ""}
+          ${sullaMappa && !v.scelte ? `<button class="btn btn-small btn-ghost" data-mappa-giorno="${gi}" data-mappa-voce="${vi}">${icon("map")} Sulla mappa</button>` : ""}
+          ${v.cerca && !v.scelte ? extLink(mapsLink(v.cerca), `${icon("pin")} Google Maps`, "btn btn-small btn-ghost") : ""}
         </div>
         ${typeof Glutine !== "undefined" ? Glutine.box(gi, vi) : ""}
         ${typeof Persone !== "undefined" ? Persone.box(gi, vi) : ""}
       </div>
     </li>`;
+  },
+
+  // Una delle proposte di una tappa con più scelte (es. cena in centro o vicino all'hotel)
+  _scelta(s, gi, vi) {
+    const strada = "https://www.google.com/maps/dir/?api=1&travelmode=" + s.viaggio +
+      "&destination=" + encodeURIComponent(s.cerca).replace(/%20/g, "+");
+    return `<div class="scelta">
+      <span class="scelta-tag">${esc(s.etichetta)}</span>
+      <h4>${esc(s.nome)}</h4>
+      <p class="muted small">${icon("pin")} ${esc(s.indirizzo)}</p>
+      <p class="scelta-testo">${esc(s.testo)}</p>
+      <p class="small">${icon("clock")} ${esc(s.orari)}</p>
+      <p class="small">${icon(s.viaggio === "driving" ? "car" : "walk")} ${esc(s.come)}</p>
+      <div class="stop-actions">
+        ${extLink(strada, `${icon("locate")} Indicazioni`, "btn btn-small")}
+        <a class="btn btn-small btn-ghost" href="tel:${esc(s.tel.replace(/\s/g, ""))}">${icon("phone")} Prenota ${esc(s.tel)}</a>
+        ${s.prenota ? extLink(s.prenota, `${icon("calendar")} Prenota online`, "btn btn-small btn-ghost") : ""}
+        <button class="btn btn-small btn-ghost" data-mappa-giorno="${gi}" data-mappa-voce="${vi}"${s.alternativa ? ` data-mappa-alt="1"` : ""}>${icon("map")} Sulla mappa</button>
+      </div>
+    </div>`;
   },
 
   _voceExtra(e, gi) {
@@ -144,7 +165,7 @@ const Itinerary = {
     $$("[data-mappa-giorno]", box).forEach(b => b.addEventListener("click", () => {
       const voce = b.dataset.mappaVoce != null ? Number(b.dataset.mappaVoce) : null;
       App.vai("mappa");
-      MapView.mostra(Number(b.dataset.mappaGiorno), voce);
+      MapView.mostra(Number(b.dataset.mappaGiorno), voce, b.dataset.mappaAlt === "1");
     }));
 
     $$("[data-del-extra]", box).forEach(b => b.addEventListener("click", () => {
