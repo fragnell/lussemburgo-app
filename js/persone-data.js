@@ -179,14 +179,15 @@ const PERSONE = {
       angelo: { t: "Allenamento intelligente: si scende a piedi e si risale in ascensore (aperto fino alle 2 di notte)." }
     },
     "0-8": {
-      martina: { t: "Prima del tram passate dal Sapin Royal a Hamilius: albero di oltre 10 metri con il trenino in cima.", luogo: "hamilius" },
-      antonella: { t: "Al Kinnekswiss, vicino a Hamilius, c'è il cuore illuminato gigante del Wanterpark: foto serale perfetta.", luogo: "wanterpark" },
-      angelo: { t: "Pista di pattinaggio al Wanterpark, giovedì fino alle 21:00. Il tram per l'hotel può aspettare un giro.", luogo: "wanterpark" }
+      francesco: { t: "Um Dierfgen è aperto dal 1968: se c'è, prova il Judd mat Gaardebounen, collo di maiale affumicato con le fave, il piatto nazionale." },
+      antonella: { t: "Quando prenoti chiedi quali piatti senza glutine ti consigliano: la frase è nel riquadro verde." },
+      martina: { t: "Sul sito di Um Dierfgen c'è scritto «Mullen sinn ukomm»: in lussemburghese vuol dire «sono arrivate le cozze»." },
+      angelo: { t: "Le recensioni parlano di porzioni enormi: dopo cena 5 minuti a piedi fino al tram, digestione sportiva garantita." }
     },
     "0-9": {
-      francesco: { t: "Fields, il ristorante dell'Airfield, ha una stella Michelin e una stella verde: dite che lo sapevate." },
-      antonella: { t: "Segnala la celiachia quando prenoti: la frase in francese è nel riquadro verde." },
-      angelo: { t: "Dopo cena l'hotel è a 13 minuti a piedi: digestione sportiva garantita." }
+      martina: { t: "Prima del tram passa dal Sapin Royal a Hamilius: albero di oltre 10 metri con il trenino in cima.", luogo: "hamilius" },
+      antonella: { t: "Al Kinnekswiss, vicino a Hamilius, c'è il cuore illuminato gigante del Wanterpark: foto serale perfetta.", luogo: "wanterpark" },
+      angelo: { t: "Pista di pattinaggio al Wanterpark, giovedì fino alle 21:00. Il tram per l'hotel può aspettare un giro.", luogo: "wanterpark" }
     },
     "1-0": {
       francesco: { t: "Nella Seconda guerra mondiale le casematte fecero da rifugio antiaereo. E il Museo nazionale (MNHA) è a due passi.", luogo: "mnha" },

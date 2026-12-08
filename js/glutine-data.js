@@ -308,7 +308,7 @@ const GLUTINE = {
       indirizzo: "6 Rue de Trèves, Findel", pos: [49.62812, 6.20329],
       tel: "+352 288 395-1", sito: "https://www.airfield.lu",
       orari: { 0: [], 1: [], 2: [], 3: [["12:00", "13:30"], ["19:00", "22:00"]], 4: [["12:00", "13:30"], ["19:00", "22:00"]], 5: [["12:00", "13:30"], ["19:00", "22:00"]], 6: [["12:00", "13:30"], ["19:00", "22:00"]] },
-      descrizione: "Ristorante gastronomico nel complesso Airfield Living, dove avete la cena di giovedì.",
+      descrizione: "Ristorante gastronomico nel complesso Airfield Living, a circa 13 minuti a piedi dall'hotel.",
       piatti: ["Una recensione riporta un menu senza glutine e senza lattosio"],
       contaminazione: "Nessuna informazione sulle procedure.",
       alig: "Non verificato.",
@@ -374,10 +374,10 @@ const GLUTINE = {
         { id: "girotondo", da: "Bistrot Presse", min: 8, m: 600 }
       ] },
     "0-7": { fascia: ["14:30", "18:00"], momento: "merenda prima del tram",
-      nota: "Nel Grund il giovedì pomeriggio non ci sono locali verificati aperti: Taqueria Casita apre solo alle 18:00. Risalendo verso Hamilius per il tram delle 18:15 trovate The Waffle Atelier, aperto fino alle 18:00.",
+      nota: "Nel Grund il giovedì pomeriggio non ci sono locali verificati aperti: Taqueria Casita apre solo alle 18:00. Risalendo verso il centro trovate The Waffle Atelier a Hamilius, aperto fino alle 18:00.",
       locali: [{ id: "waffle", da: "fermata Hamilius", min: 1, m: 81, sullaStrada: true }] },
-    "0-9": { fascia: ["19:00", "22:00"], momento: "cena",
-      nota: "Per la cena all'Airfield Living non abbiamo trovato informazioni affidabili sulla celiachia. Il ristorante Fields, nello stesso complesso, ha una sola recensione positiva di una persona celiaca (fine 2025). Quando prenotate chiedete quali piatti senza glutine possono preparare: la frase in francese è qui sotto.",
+    "0-8": { fascia: ["18:00", "22:00"], momento: "cena",
+      nota: "Um Dierfgen non pubblica informazioni sul senza glutine; la Brasserie Um Eck ha la lista degli allergeni sul sito. Quando prenoti chiedi quali piatti senza glutine ti consigliano: la frase in francese è qui sotto.",
       locali: [] },
     "1-0": { fascia: ["08:30", "12:00"], momento: "colazione o spuntino",
       locali: [

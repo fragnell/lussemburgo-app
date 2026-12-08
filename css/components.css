@@ -421,3 +421,11 @@ html.gf-aperta, html.gf-aperta body { overflow: hidden; }
 .pp-posti li > span:nth-child(2) { display: flex; flex-direction: column; flex: 1; min-width: 0; font-size: .9rem; }
 .pp-tipo { width: 32px; height: 32px; flex: 0 0 auto; border-radius: 10px; display: grid; place-items: center; color: #fff; background: var(--t); }
 .pp-piede { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 18px; }
+
+/* Trafiletto che racconta la giornata, in cima a ogni giorno dell'itinerario */
+.day-intro {
+  margin: 0 0 12px; padding: 11px 14px; border-radius: 14px; font-size: .93rem; line-height: 1.5;
+  background: color-mix(in srgb, var(--day) 9%, var(--card)); border-left: 4px solid var(--day);
+  font-style: italic;
+}
+.nota-voce { white-space: pre-line; } /* "\n" nelle note dell'itinerario = nuovo paragrafo */

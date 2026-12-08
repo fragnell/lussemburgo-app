@@ -46,6 +46,7 @@ const Itinerary = {
         <span class="day-progress" data-progress="${gi}">${fatte}/${ids.length}</span>
       </summary>
       <div class="day-body">
+        ${g.intro ? `<p class="day-intro">${esc(g.intro)}</p>` : ""}
         <div class="day-actions">
           <button class="btn btn-small btn-ghost" data-mappa-giorno="${gi}">${icon("map")} Percorso del giorno</button>
         </div>
@@ -81,7 +82,7 @@ const Itinerary = {
           ${sullaMappa ? Weather.chipTappa(gi, v.ora) : ""}
         </div>
         <h3>${esc(v.titolo)}</h3>
-        ${v.nota ? `<p class="muted">${esc(v.nota)}</p>` : ""}
+        ${v.nota ? `<p class="muted nota-voce">${esc(v.nota)}</p>` : ""}
         <div class="stop-actions">
           ${articoli.map(a => `<a class="btn btn-small btn-read" href="#/guida/${a.id}">${icon("book")} ${esc(a.linkTesto || "Leggi del posto")}</a>`).join("")}
           ${sullaMappa ? `<button class="btn btn-small btn-ghost" data-mappa-giorno="${gi}" data-mappa-voce="${vi}">${icon("map")} Sulla mappa</button>` : ""}

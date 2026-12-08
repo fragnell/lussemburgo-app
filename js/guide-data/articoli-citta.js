@@ -180,7 +180,7 @@ GUIDA.articoli.push(
       ]},
       { h: "Un giro ad anello", p: [
         "Un'idea per giovedì pomeriggio: scendete con l'ascensore del Plateau du Saint-Esprit e camminate fino a **Neumünster**; da lì, attraversato il fiume, in cinque minuti siete alla statua di Melusina. Per tornare su, Google Maps indica la salita per **Rue Sosthène Weis** e Rue Wiltheim fino alla Grand-Rue: circa un chilometro e 16 minuti fino a Hamilius, con una sessantina di metri di dislivello. Chi è stanco può tornare all'ascensore e risalire con quello, che funziona fino alle 2 di notte (fino alle 4 il venerdì e il sabato).",
-        "Con calma e qualche sosta è un'ora abbondante, tra salite e scalinate: perfetto prima del tram delle 18:15 da Hamilius.",
+        "Con calma e qualche sosta è un'ora abbondante, tra salite e scalinate: perfetto prima della cena.",
         "Quando fa buio il Grund si accende: le finestre dei locali, i lampioni sul fiume e, in alto, le mura illuminate. Se avete bisogno di scaldarvi, il caffè di Neumünster e i locali lungo il fiume sono a portata di mano."
       ]}
     ],

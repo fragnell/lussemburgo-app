@@ -19,7 +19,7 @@ const ROUTE_DATA = {
   punti: {
     aeroporto:     { nome: "Aeroporto (terminal)",       pos: [49.6343, 6.2160] },
     hotel:         { nome: "ibis budget Luxembourg Aéroport", pos: [49.63353, 6.20959] }, // Google Maps
-    airfield:      { nome: "Airfield Living",            pos: [49.62812, 6.20329] },
+    dierfgen:      { nome: "Um Dierfgen",                pos: [49.61215, 6.13163] }, // Google Maps
     louHemmer:     { nome: "Bus: Senningerberg, Lou Hemmer (Quai 2)", pos: [49.63304, 6.21063] }, // Google Maps
     tramAeroporto: { nome: "Tram: Findel - Luxembourg Airport", pos: [49.63540, 6.21735] },
     hamilius:      { nome: "Tram: Hamilius",             pos: [49.61112, 6.12617] },
@@ -81,8 +81,8 @@ const ROUTE_DATA = {
       { punto: "cattedrale", tratti: [{ modo: "piedi" }] },
       { punto: "bistrotPresse", tratti: [{ modo: "piedi" }] },
       { punto: "grund", tratti: [{ modo: "piedi" }] },
-      { punto: "hotel", tratti: [{ modo: "piedi", verso: "hamilius" }, { modo: "tram", verso: "tramAeroporto", minuti: 25 }, { modo: "piedi" }] },
-      { punto: "airfield", tratti: [{ modo: "piedi" }] }
+      { punto: "dierfgen", tratti: [{ modo: "piedi" }] },
+      { punto: "hotel", tratti: [{ modo: "piedi", verso: "hamilius" }, { modo: "tram", verso: "tramAeroporto", minuti: 25 }, { modo: "piedi" }] }
     ]},
     { partenza: "hotel", voci: [
       { punto: "bock", tratti: [{ modo: "piedi", verso: "louHemmer", google: { metri: 74, minuti: 1 } }, { modo: "bus", verso: "gareCentrale", minuti: 20 }, { modo: "tram", verso: "hamilius", minuti: 5 }, { modo: "piedi" }] },
