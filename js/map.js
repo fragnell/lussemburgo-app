@@ -74,29 +74,40 @@ const MapView = {
     this._calcolaTutto();
   },
 
-  // Marker numerati per le tappe del giorno
+  // Marker numerati per le tappe del giorno. Le tappe dello stesso giorno
+  // nello stesso luogo (es. hotel all'arrivo e al rientro) diventano un solo
+  // marker con tutti i numeri: altrimenti l'ultimo coprirebbe il primo.
   _marcatori(gi) {
     const cfg = ROUTE_DATA.giorni[gi];
     if (!cfg) return;
     const colore = ROUTE_DATA.coloriGiorni[gi];
+    const gruppi = new Map(); // punto → indici delle voci, in ordine
     cfg.voci.forEach((v, vi) => {
       if (!v.punto) return; // tappa senza posizione sulla mappa (partenza dall'Italia)
-      const p = ROUTE_DATA.punti[v.punto];
-      const voce = TRIP.itinerario[gi].voci[vi];
+      if (!gruppi.has(v.punto)) gruppi.set(v.punto, []);
+      gruppi.get(v.punto).push(vi);
+    });
+    gruppi.forEach((indici, punto) => {
+      const p = ROUTE_DATA.punti[punto];
+      const voci = indici.map(vi => TRIP.itinerario[gi].voci[vi]);
+      const numeri = indici.map(vi => Routing.numero(gi, vi));
+      const multi = numeri.length > 1; // marker più grande, numeri separati da un punto
       const ico = L.divIcon({
         className: "",
-        html: `<div class="pin" style="--day:${colore}"><span>${Routing.numero(gi, vi)}</span></div>`,
-        iconSize: [30, 38], iconAnchor: [15, 36], popupAnchor: [0, -32]
+        html: `<div class="pin${multi ? " pin-multi" : ""}" style="--day:${colore}"><span>${numeri.join(" · ")}</span></div>`,
+        iconSize: multi ? [40, 48] : [30, 38], iconAnchor: multi ? [20, 46] : [15, 36], popupAnchor: [0, multi ? -42 : -32]
       });
-      const m = L.marker(p.pos, { icon: ico, title: voce.titolo, riseOnHover: true })
-        .bindPopup(`<div class="popup">
-          <span class="popup-day" style="color:${colore}">${esc(TRIP.itinerario[gi].giorno)} · ${esc(voce.ora)}</span>
-          <b>${esc(voce.titolo)}</b>
+      const righe = voci.map((voce, i) => `
+          <span class="popup-day" style="color:${colore}">${numeri.length > 1 ? `${numeri[i]}. ` : ""}${esc(TRIP.itinerario[gi].giorno)} · ${esc(voce.ora)}</span>
+          <b>${esc(voce.titolo)}</b>`).join("");
+      const cerca = voci.map(v => v.cerca).find(Boolean);
+      const m = L.marker(p.pos, { icon: ico, title: voci.map(v => v.titolo).join(" / "), riseOnHover: true })
+        .bindPopup(`<div class="popup">${righe}
           <span class="muted small">${esc(p.nome)}</span>
-          ${voce.cerca ? `<a href="${mapsLink(voce.cerca)}" target="_blank" rel="noopener">Apri in Google Maps</a>` : ""}
+          ${cerca ? `<a href="${mapsLink(cerca)}" target="_blank" rel="noopener">Apri in Google Maps</a>` : ""}
         </div>`);
       m.addTo(this.gruppi[gi]);
-      this.marker[gi][vi] = m;
+      indici.forEach(vi => { this.marker[gi][vi] = m; });
     });
   },
 

@@ -11,7 +11,7 @@
 //  Se aggiungete o rinominate un file, aggiornate FILE e VERSIONE.
 // ============================================================
 
-const VERSIONE = "lux-2026-12-08f";
+const VERSIONE = "lux-2026-12-08g";
 const CACHE_APP = "app-" + VERSIONE;
 const CACHE_MAPPA = "mappa-tasselli";
 const MAX_TASSELLI = 400;
