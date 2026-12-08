@@ -15,7 +15,8 @@ const MapView = {
   _scheletro() {
     const chip = (i, testo) => `<button class="chip" data-giorno="${i}" style="--day:${ROUTE_DATA.coloriGiorni[i] || "var(--accent)"}">${testo}</button>`;
     $("#mappa").innerHTML = `
-      <div class="section-head"><h2>Mappa e percorsi</h2></div>
+      <div class="section-head"><h2>Mappa e percorsi</h2>
+        <button class="btn btn-small" id="btn-3d">${icon("cube")} Vista 3D</button></div>
       <div class="chips" id="map-days">
         ${chip(-1, "Tutti")}
         ${TRIP.itinerario.map((g, i) => chip(i, esc(g.giorno.replace(/ dic$/, "")))).join("")}
@@ -36,6 +37,7 @@ const MapView = {
         percorsi <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> (a piedi: routing.openstreetmap.de, FOSSGIS)</p>`;
 
     $$("#map-days .chip").forEach(c => c.addEventListener("click", () => this.mostra(Number(c.dataset.giorno))));
+    $("#btn-3d").addEventListener("click", () => { Vista3D.daBottone = true; App.vai("mappa/3d"); });
     GPS.collega($("#gps-btn"));
   },
 

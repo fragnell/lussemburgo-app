@@ -117,17 +117,20 @@ const App = {
     }
     if (id === "guida") Guide.mostra(sotto || null);
     else if (this.attiva === "guida") Voce.ferma(); // uscendo dalla Guida si ferma la lettura
-    if (this.attiva === id) return;
-    this.attiva = id;
-    $$("#tabs .tab").forEach(b => {
-      const on = b.dataset.tab === id;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", String(on));
-      if (on) b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-    });
-    $$(".panel").forEach(p => p.classList.toggle("active", p.id === id));
-    if (id === "mappa") MapView.attiva();
-    scrollSubito(Math.min(window.scrollY, this.inizioSchede()));
+    if (this.attiva !== id) {
+      this.attiva = id;
+      $$("#tabs .tab").forEach(b => {
+        const on = b.dataset.tab === id;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+        if (on) b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+      });
+      $$(".panel").forEach(p => p.classList.toggle("active", p.id === id));
+      if (id === "mappa") MapView.attiva();
+      scrollSubito(Math.min(window.scrollY, this.inizioSchede()));
+    }
+    // "mappa/3d" apre la vista 3D a schermo intero; qualsiasi altro indirizzo la chiude
+    Vista3D.sincronizza(id === "mappa" && sotto === "3d");
   },
 
   // Dove inizia la barra delle schede quando non è "attaccata" in alto

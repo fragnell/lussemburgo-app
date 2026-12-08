@@ -41,6 +41,12 @@ Dopo la prima apertura con internet l'app resta salvata sul telefono (compare l'
 foto, quiz e biglietti si aprono anche in aereo o senza rete. La mappa mostra solo le zone già guardate online; meteo e percorsi
 restano quelli scaricati l'ultima volta.
 
+## Vista 3D
+
+Nella scheda **Mappa** il pulsante **Vista 3D** apre una mappa a schermo intero con gli edifici in rilievo e le tappe numerate
+del giorno. **Vola tra le tappe** fa un giro automatico da una tappa all'altra; con le frecce si va avanti e indietro,
+**Leggi** apre l'articolo della Guida. Serve internet (mappa [OpenFreeMap](https://openfreemap.org/), dati © OpenStreetMap).
+
 ## Come attivare il GPS ("Dove sono" nella scheda Mappa)
 
 La prima volta il telefono chiede il permesso di usare la posizione: rispondete **Consenti**.
@@ -89,5 +95,7 @@ Non usate la navigazione privata (i file sparirebbero alla chiusura) e tenete co
   foto da Wikimedia Commons ridimensionate in `img/guida/`, con autore e licenza mostrati sotto ogni immagine.
   Pagine speciali in `js/guide-speciali.js` (missioni, angolo foto) e `js/sfida.js` (sfida di gruppo e domande extra).
 - **Uso offline:** `sw.js` salva i file elencati in `FILE`. Se aggiungete o rinominate un file, aggiornate quell'elenco e cambiate `VERSIONE`.
+- **Vista 3D:** `js/map3d.js`, con MapLibre GL 5.24.1 caricato da unpkg solo all'apertura (indirizzo e hash SRI in `Vista3D.LIB`)
+  e lo stile «liberty» di OpenFreeMap. Si apre anche con l'indirizzo `#/mappa/3d`.
 - Codice: `js/app.js` (avvio, schede e registrazione di `sw.js`), `guide.js`, `itinerary.js`, `map.js`, `routing.js`, `gps.js`, `weather.js` + `weather-view.js`, `attractions.js`, `places.js`, `tickets.js`, `info.js`, `storage.js`, `ui.js`; stili in `css/`.
 - I file dei biglietti non vanno mai nel repository (vedi `.gitignore`).

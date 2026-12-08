@@ -7,10 +7,11 @@
 //  - Leaflet (unpkg): copia salvata, la versione è fissa nell'indirizzo
 //  - mappa: salvati solo i tasselli già visti, al massimo 400
 //  Meteo e percorsi hanno già una loro copia in localStorage.
+//  La vista 3D (MapLibre e OpenFreeMap) richiede la rete.
 //  Se aggiungete o rinominate un file, aggiornate FILE e VERSIONE.
 // ============================================================
 
-const VERSIONE = "lux-2026-12-08b";
+const VERSIONE = "lux-2026-12-08c";
 const CACHE_APP = "app-" + VERSIONE;
 const CACHE_MAPPA = "mappa-tasselli";
 const MAX_TASSELLI = 400;
@@ -63,6 +64,7 @@ const FILE = [
   "js/info.js",
   "js/itinerary.js",
   "js/map.js",
+  "js/map3d.js",
   "js/places.js",
   "js/route-data.js",
   "js/routing.js",
