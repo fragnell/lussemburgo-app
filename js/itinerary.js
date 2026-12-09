@@ -81,8 +81,10 @@ const Itinerary = {
           ${mezzi.map(m => `<span class="mode" title="${MODI[m].label}">${icon(MODI[m].icona)}</span>`).join("")}
           ${sullaMappa ? Weather.chipTappa(gi, v.ora) : ""}
         </div>
+        ${v.meteo ? `<span class="meteo-tag">${icon("drop")} ${esc(v.meteo)}</span>` : ""}
         <h3>${esc(v.titolo)}</h3>
         ${v.nota ? `<p class="muted nota-voce">${esc(v.nota)}</p>` : ""}
+        ${v.seMigliora ? `<p class="meteo-migliora">${icon("sun")} <b>Se il tempo migliora:</b> ${esc(v.seMigliora)}</p>` : ""}
         ${v.scelte ? `<div class="scelte">${v.scelte.map(s => this._scelta(s, gi, vi)).join("")}</div>` : ""}
         <div class="stop-actions">
           ${articoli.map(a => `<a class="btn btn-small btn-read" href="#/guida/${a.id}">${icon("book")} ${esc(a.linkTesto || "Leggi del posto")}</a>`).join("")}

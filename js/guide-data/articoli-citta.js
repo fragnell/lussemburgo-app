@@ -110,7 +110,7 @@ GUIDA.articoli.push(
     titolo: "Palazzo Granducale e Place d'Armes",
     occhiello: "Giovedì e venerdì · Città alta",
     sommario: "Il municipio diventato reggia, la bandiera sul tetto e il salotto della città.",
-    tappe: [[0, 6], [1, 3]],
+    tappe: [[0, 6], [1, 4]],
     linkTesto: "Leggi: il Palazzo",
     foto: "palazzo",
     galleria: ["guardia"],
@@ -155,51 +155,6 @@ GUIDA.articoli.push(
       ["Monarchie.lu: protocollo e bandiera", "https://monarchie.lu/en/head-state/courts-protocol-practices"],
       ["Monarchie.lu: il principe Charles", "https://www.monarchie.lu/en/grand-ducal-family/hrh-prince-charles"],
       ["Governo del Lussemburgo: l'ascesa al trono", "https://gouvernement.lu/en/actualites/toutes_actualites/articles/2025/10-octobre/03-avenement-trone.html"]
-    ]
-  },
-
-  {
-    id: "grund",
-    sezione: "giovedi",
-    titolo: "Il Grund e la leggenda di Melusina",
-    occhiello: "Giovedì · Città bassa",
-    sommario: "Il quartiere sul fiume, un'abbazia che fu prigione e una sirena che vive nella roccia.",
-    tappe: [[0, 7]],
-    foto: "grund-corniche",
-    galleria: ["neumunster", "melusina"],
-    testo: [
-      { h: "Giù, lungo il fiume", p: [
-        "Il **Grund** è il quartiere più fotogenico della città: case strette, ponti di pietra e il fiume **Alzette** che scorre in fondo alla valle, sotto le rocce e le mura della città alta. Dal centro ci si arriva con l'**ascensore pubblico gratuito** del Plateau du Saint-Esprit oppure a piedi, per scale e stradine in discesa: scarpe che non scivolano!",
-        "Il grande edificio sul fiume è l'**abbazia di Neumünster**: nata come monastero benedettino, per più di cent'anni è stata una **prigione** e oggi è un centro culturale, con concerti, mostre e un caffè dove scaldarsi. Accanto c'è la chiesa di **San Giovanni**."
-      ]},
-      { h: "La leggenda di Melusina", p: [
-        "Nel **963** il conte **Sigfrido** ottenne lo sperone roccioso del Bock e ci costruì un castello: è la data di nascita di Lussemburgo. La leggenda racconta che sposò la bellissima **Melusina**, che gli chiese una sola cosa: lasciarla sola un giorno alla settimana.",
-        "Sigfrido promise, ma la curiosità vinse: la spiò e la vide nel bagno con una **coda di sirena**. Scoperta, Melusina si tuffò nell'Alzette e sparì nella roccia.",
-        "Si dice che sia ancora lì, sotto il Bock, a lavorare a maglia: un punto all'anno. Se finirà il lavoro, la città sparirà con lei… quindi meglio che vada piano!",
-        "Dal 2015 Melusina è tornata: una statua moderna, stampata in 3D dall'artista **Serge Ecker**, sta in Rue Plaetis, sulla riva dell'Alzette proprio di fronte alla chiesa di San Giovanni, ma dall'altra parte del fiume: dall'abbazia di Neumünster, passando per il ponte, sono circa cinque minuti a piedi."
-      ]},
-      { h: "Un giro ad anello", p: [
-        "Un'idea per giovedì pomeriggio: scendete con l'ascensore del Plateau du Saint-Esprit e camminate fino a **Neumünster**; da lì, attraversato il fiume, in cinque minuti siete alla statua di Melusina. Per tornare su, Google Maps indica la salita per **Rue Sosthène Weis** e Rue Wiltheim fino alla Grand-Rue: circa un chilometro e 16 minuti fino a Hamilius, con una sessantina di metri di dislivello. Chi è stanco può tornare all'ascensore e risalire con quello, che funziona fino alle 2 di notte (fino alle 4 il venerdì e il sabato).",
-        "Con calma e qualche sosta è un'ora abbondante, tra salite e scalinate: perfetto prima della cena.",
-        "Quando fa buio il Grund si accende: le finestre dei locali, i lampioni sul fiume e, in alto, le mura illuminate. Se avete bisogno di scaldarvi, il caffè di Neumünster e i locali lungo il fiume sono a portata di mano."
-      ]}
-    ],
-    box: [
-      { tipo: "nonPerdere", voci: ["L'abbazia di Neumünster vista dal ponte", "La statua di Melusina sulla riva dell'Alzette", "Le case lungo il fiume con le luci della sera"] },
-      { tipo: "curiosita", voci: ["Il nome Lussemburgo viene da «Lucilinburhuc», il nome del castello di Sigfrido: vuol dire più o meno «piccolo castello»."] },
-      { tipo: "ludovica", voci: ["Raccontatele la storia di Melusina mentre scendete, poi andate a cercarla: la sirena sta sulla riva del fiume, proprio di fronte alla chiesa dell'abbazia, ma dall'altra parte dell'acqua!"] },
-      { tipo: "foto", voci: ["Dal ponte sull'Alzette davanti a Neumünster entrano fiume, abbazia e, in alto, le mura della città. Al tramonto si accendono le luci e la scena diventa una cartolina."] }
-    ],
-    quiz: [
-      { d: "In che anno nasce Lussemburgo con il castello di Sigfrido?", r: ["963", "1346", "1867"], ok: 0, spiega: "Nel 963 Sigfrido ottiene la roccia del Bock." },
-      { d: "Cosa vide Sigfrido spiando Melusina?", r: ["Una coda di sirena", "Le ali di una fata", "Un drago"], ok: 0, spiega: "Melusina era per metà sirena." },
-      { d: "Cosa è stata l'abbazia di Neumünster per più di cent'anni?", r: ["Una prigione", "Un castello", "Una stazione"], ok: 0, spiega: "Oggi è un centro culturale." }
-    ],
-    punto: "grund",
-    cerca: "Neimënster Luxembourg",
-    fonti: [
-      ["Visit Luxembourg: statua di Melusina", "https://www.visitluxembourg.com/place/melusina-statue"],
-      ["Luxembourg City Tourist Office: casematte del Bock", "https://www.luxembourg-city.com/fr/visites-activites/underground/casemates-du-bock"]
     ]
   },
 
@@ -259,12 +214,57 @@ GUIDA.articoli.push(
   },
 
   {
+    id: "grund",
+    sezione: "venerdi",
+    titolo: "Il Grund e la leggenda di Melusina",
+    occhiello: "Venerdì · Città bassa",
+    sommario: "Il quartiere sul fiume, un'abbazia che fu prigione e una sirena che vive nella roccia.",
+    tappe: [[1, 2]],
+    foto: "grund-corniche",
+    galleria: ["neumunster", "melusina"],
+    testo: [
+      { h: "Giù, lungo il fiume", p: [
+        "Il **Grund** è il quartiere più fotogenico della città: case strette, ponti di pietra e il fiume **Alzette** che scorre in fondo alla valle, sotto le rocce e le mura della città alta. Dal centro ci si arriva con l'**ascensore pubblico gratuito** del Plateau du Saint-Esprit oppure a piedi, per scale e stradine in discesa: scarpe che non scivolano!",
+        "Il grande edificio sul fiume è l'**abbazia di Neumünster**: nata come monastero benedettino, per più di cent'anni è stata una **prigione** e oggi è un centro culturale, con concerti, mostre e un caffè dove scaldarsi. Accanto c'è la chiesa di **San Giovanni**."
+      ]},
+      { h: "La leggenda di Melusina", p: [
+        "Nel **963** il conte **Sigfrido** ottenne lo sperone roccioso del Bock e ci costruì un castello: è la data di nascita di Lussemburgo. La leggenda racconta che sposò la bellissima **Melusina**, che gli chiese una sola cosa: lasciarla sola un giorno alla settimana.",
+        "Sigfrido promise, ma la curiosità vinse: la spiò e la vide nel bagno con una **coda di sirena**. Scoperta, Melusina si tuffò nell'Alzette e sparì nella roccia.",
+        "Si dice che sia ancora lì, sotto il Bock, a lavorare a maglia: un punto all'anno. Se finirà il lavoro, la città sparirà con lei… quindi meglio che vada piano!",
+        "Dal 2015 Melusina è tornata: una statua moderna, stampata in 3D dall'artista **Serge Ecker**, sta in Rue Plaetis, sulla riva dell'Alzette proprio di fronte alla chiesa di San Giovanni, ma dall'altra parte del fiume: dall'abbazia di Neumünster, passando per il ponte, sono circa cinque minuti a piedi."
+      ]},
+      { h: "Un giro ad anello", p: [
+        "Un'idea per venerdì dopo pranzo: da **Mousel's Cantine** arrivate a **Neumünster** in circa 11 minuti a piedi, quasi in piano lungo il fiume; da lì, attraversato il fiume, in cinque minuti siete alla statua di Melusina. Per salire alla **Corniche**, Google Maps indica **Rue Sosthène Weis**: circa 6 minuti e 350 metri, in salita. Chi è stanco può usare l'ascensore del Plateau du Saint-Esprit, che funziona fino alle 2 di notte (fino alle 4 il venerdì e il sabato).",
+        "Con calma e qualche sosta è un'ora abbondante, tra salite e scalinate: perfetto prima della Corniche e dei mercatini.",
+        "Quando fa buio il Grund si accende: le finestre dei locali, i lampioni sul fiume e, in alto, le mura illuminate. Se avete bisogno di scaldarvi, il caffè di Neumünster e i locali lungo il fiume sono a portata di mano."
+      ]}
+    ],
+    box: [
+      { tipo: "nonPerdere", voci: ["L'abbazia di Neumünster vista dal ponte", "La statua di Melusina sulla riva dell'Alzette", "Le case lungo il fiume con le luci della sera"] },
+      { tipo: "curiosita", voci: ["Il nome Lussemburgo viene da «Lucilinburhuc», il nome del castello di Sigfrido: vuol dire più o meno «piccolo castello»."] },
+      { tipo: "ludovica", voci: ["Raccontatele la storia di Melusina mentre scendete, poi andate a cercarla: la sirena sta sulla riva del fiume, proprio di fronte alla chiesa dell'abbazia, ma dall'altra parte dell'acqua!"] },
+      { tipo: "foto", voci: ["Dal ponte sull'Alzette davanti a Neumünster entrano fiume, abbazia e, in alto, le mura della città. Al tramonto si accendono le luci e la scena diventa una cartolina."] }
+    ],
+    quiz: [
+      { d: "In che anno nasce Lussemburgo con il castello di Sigfrido?", r: ["963", "1346", "1867"], ok: 0, spiega: "Nel 963 Sigfrido ottiene la roccia del Bock." },
+      { d: "Cosa vide Sigfrido spiando Melusina?", r: ["Una coda di sirena", "Le ali di una fata", "Un drago"], ok: 0, spiega: "Melusina era per metà sirena." },
+      { d: "Cosa è stata l'abbazia di Neumünster per più di cent'anni?", r: ["Una prigione", "Un castello", "Una stazione"], ok: 0, spiega: "Oggi è un centro culturale." }
+    ],
+    punto: "grund",
+    cerca: "Neimënster Luxembourg",
+    fonti: [
+      ["Visit Luxembourg: statua di Melusina", "https://www.visitluxembourg.com/place/melusina-statue"],
+      ["Luxembourg City Tourist Office: casematte del Bock", "https://www.luxembourg-city.com/fr/visites-activites/underground/casemates-du-bock"]
+    ]
+  },
+
+  {
     id: "corniche",
     sezione: "venerdi",
     titolo: "Il Chemin de la Corniche",
     occhiello: "Venerdì · Panorama",
     sommario: "Il «balcone più bello d'Europa»: mura, vista sul Grund e foto da cartolina.",
-    tappe: [[1, 2]],
+    tappe: [[1, 3]],
     foto: "corniche",
     galleria: ["grund-chemin", "grund-corniche"],
     testo: [
@@ -315,7 +315,7 @@ GUIDA.articoli.push(
     titolo: "Winterlights: i mercatini di Natale",
     occhiello: "Venerdì sera · Natale",
     sommario: "Sei piazze, vin brulé della Mosella, frittelle di patate e una signora d'oro.",
-    tappe: [[1, 3]],
+    tappe: [[1, 4]],
     linkTesto: "Leggi: i mercatini",
     foto: "mercatino",
     galleria: ["gelle-fra"],

@@ -466,3 +466,16 @@ html.gf-aperta, html.gf-aperta body { overflow: hidden; }
 .mg-vuoto { padding: 12px 0; }
 .mg-avviso { font-size: .82rem; color: var(--warn); margin: 6px 0; }
 .mg-avviso .ico { vertical-align: -2px; }
+
+/* Tappa alternativa per il maltempo (es. museo al posto della passeggiata) */
+.meteo-tag {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 4px;
+  font-size: .72rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--info); background: color-mix(in srgb, var(--info) 14%, transparent); padding: 3px 10px; border-radius: 999px;
+}
+.meteo-tag .ico { width: 14px; height: 14px; }
+.meteo-migliora {
+  font-size: .86rem; margin: 8px 0 4px; padding: 8px 11px; border-radius: 12px;
+  background: color-mix(in srgb, var(--warn) 10%, var(--card)); border-left: 3px solid var(--warn);
+}
+.meteo-migliora .ico { width: 15px; height: 15px; vertical-align: -2px; color: var(--warn); }

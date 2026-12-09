@@ -373,7 +373,7 @@ const GLUTINE = {
         { id: "renert", da: "Bistrot Presse", min: 3, m: 230 },
         { id: "girotondo", da: "Bistrot Presse", min: 8, m: 600 }
       ] },
-    "0-7": { fascia: ["14:30", "18:00"], momento: "merenda prima del tram",
+    "0-7": { fascia: ["14:15", "18:00"], momento: "merenda",
       nota: "Nel Grund il giovedì pomeriggio non ci sono locali verificati aperti: Taqueria Casita apre solo alle 18:00. Risalendo verso il centro trovate The Waffle Atelier a Hamilius, aperto fino alle 18:00.",
       locali: [{ id: "waffle", da: "fermata Hamilius", min: 1, m: 81, sullaStrada: true }] },
     "0-8": { fascia: ["18:00", "22:00"], momento: "cena",
@@ -388,9 +388,12 @@ const GLUTINE = {
     "1-1": { fascia: ["12:30", "14:00"], momento: "pranzo",
       nota: "Mousel's Cantine non pubblica informazioni sul senza glutine.",
       locali: [{ id: "notaro", da: "Mousel's Cantine", min: 6, m: 400 }] },
-    "1-2": { fascia: ["14:30", "17:30"], momento: "merenda",
+    "1-2": { fascia: ["14:00", "15:15"], momento: "passeggiata",
+      nota: "Nel Grund il venerdì pomeriggio non ci sono locali verificati aperti: Taqueria Casita apre solo alle 18:00. Per una merenda c'è The Waffle Atelier, nella tappa della Corniche.",
+      locali: [] },
+    "1-3": { fascia: ["15:15", "17:30"], momento: "merenda",
       locali: [{ id: "waffle", da: "Chemin de la Corniche", min: 12, m: 800 }] },
-    "1-3": { fascia: ["18:30", "21:30"], momento: "cena",
+    "1-4": { fascia: ["18:30", "21:30"], momento: "cena",
       locali: [
         { id: "girotondo", da: "Place Guillaume II", min: 7, m: 500 },
         { id: "casita", da: "Place Guillaume II", min: 10, m: 700 },

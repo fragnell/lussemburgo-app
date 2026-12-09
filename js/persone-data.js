@@ -173,10 +173,8 @@ const PERSONE = {
       angelo: { t: "Dopo pranzo il massaggio da Nara è proprio dietro l'angolo.", luogo: "nara" }
     },
     "0-7": {
-      francesco: { t: "Il Lëtzebuerg City Museum è vicino all'ascensore del Grund e il giovedì chiude alle 20:00.", luogo: "citymuseum" },
-      antonella: { t: "Nel Grund cercate la statua di Melusina sull'Alzette, davanti all'abbazia di Neumünster." },
-      martina: { t: "Foto da cartolina: l'abbazia di Neumünster e le case del Grund lungo il fiume." },
-      angelo: { t: "Allenamento intelligente: si scende a piedi e si risale in ascensore (aperto fino alle 2 di notte)." }
+      francesco: { t: "Altra idea al coperto: il Lëtzebuerg City Museum è vicino all'ascensore del Grund e il giovedì chiude alle 20:00.", luogo: "citymuseum" },
+      antonella: { t: "Nelle recensioni del Natur Musée tornano spesso le sale interattive e gli scivoli: Ludovica approverà." }
     },
     "0-8": {
       francesco: { t: "Um Dierfgen è aperto dal 1968: se c'è, prova il Judd mat Gaardebounen, collo di maiale affumicato con le fave, il piatto nazionale." },
@@ -201,12 +199,17 @@ const PERSONE = {
       angelo: { t: "Missione pranzo: kniddelen. Le energie per la Corniche vanno pur prese da qualche parte." }
     },
     "1-2": {
+      antonella: { t: "Nel Grund cercate la statua di Melusina sull'Alzette, davanti all'abbazia di Neumünster." },
+      martina: { t: "Foto da cartolina: l'abbazia di Neumünster e le case del Grund lungo il fiume." },
+      angelo: { t: "Allenamento del venerdì: dal Grund alla Corniche si sale a piedi per Rue Sosthène Weis. Chi è stanco ha l'ascensore del Plateau du Saint-Esprit." }
+    },
+    "1-3": {
       antonella: { t: "Selfie dal «balcone più bello d'Europa», con il Grund sotto di voi." },
       martina: { t: "La Corniche è il set fotografico della città: case appese alle mura e il fiume giù in fondo." },
       angelo: { t: "Pomeriggio libero? Con il tram T1 si arriva alla fermata Coque: piscina fino alle 22:00 e saune.", luogo: "coque" },
       francesco: { t: "Il Museo della città e il Museo nazionale sono aperti fino alle 18:00: scegliete voi.", luogo: "citymuseum" }
     },
-    "1-3": {
+    "1-4": {
       francesco: { t: "Al Niklosmaart, in Place de Paris, l'albero di Natale è alto 22 metri ed è fatto di 350 abeti." },
       antonella: { t: "La Gëlle Fra illuminata in mezzo ai chalet, con il Ponte Adolphe sullo sfondo.", luogo: "gellefra" },
       martina: { t: "Ruota panoramica al Wantermaart: la città dall'alto, di sera.", luogo: "gellefra" },

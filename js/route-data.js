@@ -28,6 +28,7 @@ const ROUTE_DATA = {
     cattedrale:    { nome: "Cattedrale Notre-Dame",      pos: [49.60981, 6.13156] },
     bistrotPresse: { nome: "Bistrot Presse",             pos: [49.61056, 6.13258] },
     grund:         { nome: "Grund",                      pos: [49.60950, 6.13780] },
+    naturMusee:    { nome: "Natur Musée",                pos: [49.609584, 6.1356412] }, // Google Maps
     bock:          { nome: "Casematte del Bock",         pos: [49.61166, 6.13669] },
     mousel:        { nome: "Mousel's Cantine",           pos: [49.61347, 6.14314] },
     corniche:      { nome: "Chemin de la Corniche",      pos: [49.60981, 6.13413] },
@@ -81,13 +82,14 @@ const ROUTE_DATA = {
       { punto: "hamilius", tratti: [{ modo: "piedi", verso: "tramAeroporto" }, { modo: "tram", minuti: 25 }] },
       { punto: "cattedrale", tratti: [{ modo: "piedi" }] },
       { punto: "bistrotPresse", tratti: [{ modo: "piedi" }] },
-      { punto: "grund", tratti: [{ modo: "piedi" }] },
+      { punto: "naturMusee", tratti: [{ modo: "piedi" }] }, // alternativa pioggia
       { punto: "dierfgen", alternativa: "umEck", tratti: [{ modo: "piedi" }] }, // alternativa: cena vicino all'hotel
       { punto: "hotel", tratti: [{ modo: "piedi", verso: "hamilius" }, { modo: "tram", verso: "tramAeroporto", minuti: 25 }, { modo: "piedi" }] }
     ]},
     { partenza: "hotel", voci: [
       { punto: "bock", tratti: [{ modo: "piedi", verso: "louHemmer", google: { metri: 74, minuti: 1 } }, { modo: "bus", verso: "gareCentrale", minuti: 20 }, { modo: "tram", verso: "hamilius", minuti: 5 }, { modo: "piedi" }] },
       { punto: "mousel", tratti: [{ modo: "piedi" }] },
+      { punto: "grund", tratti: [{ modo: "piedi" }] },
       { punto: "corniche", tratti: [{ modo: "piedi" }] },
       { punto: "placeGuillaume", tratti: [{ modo: "piedi" }] }
     ]},

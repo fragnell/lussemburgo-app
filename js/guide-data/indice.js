@@ -24,8 +24,8 @@ const GUIDA = {
   sezioni: [
     { id: "partenza", titolo: "Prima di partire", sottotitolo: "Zaino, aeroporto e arrivo" },
     { id: "temi", titolo: "Da sapere", sottotitolo: "Cibo, lingue e buone maniere" },
-    { id: "giovedi", titolo: "Giovedì 10", sottotitolo: "Centro storico e Grund", giorno: 0 },
-    { id: "venerdi", titolo: "Venerdì 11", sottotitolo: "Fortezza, panorami e mercatini", giorno: 1 },
+    { id: "giovedi", titolo: "Giovedì 10", sottotitolo: "Centro storico e museo", giorno: 0 },
+    { id: "venerdi", titolo: "Venerdì 11", sottotitolo: "Fortezza, Grund, panorami e mercatini", giorno: 1 },
     { id: "sabato", titolo: "Sabato 12", sottotitolo: "Gita a Vianden", giorno: 2 },
     { id: "extra", titolo: "Se avanza tempo", sottotitolo: "Altri posti a due passi" }
   ],
